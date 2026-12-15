@@ -1,0 +1,185 @@
+"""Unit tests covering the required IPL Project #21 edge cases and 5-player verification."""
+
+import math
+from pathlib import Path
+import pandas as pd
+
+from src.etl_pipeline import (
+    add_ranks,
+    clean_deliveries,
+    clean_matches,
+    compute_batting_innings,
+    compute_bowling_innings,
+    safe_divide,
+    summarize_batting,
+    summarize_bowling,
+    verify_five_players,
+)
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def test_not_out_innings_average():
+    """Not-out innings should not count as dismissals; 0 dismissals yields None average."""
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 1,
+                    "season": "2024",
+                    "city": "Chennai",
+                    "date": "2024-04-01",
+                    "match_type": "League",
+                    "player_of_match": "P1",
+                    "venue": "Chepauk",
+                    "team1": "Chennai Super Kings",
+                    "team2": "Mumbai Indians",
+                    "toss_winner": "Chennai Super Kings",
+                    "toss_decision": "bat",
+                    "winner": "Chennai Super Kings",
+                    "result": "runs",
+                    "result_margin": 10,
+                    "target_runs": 180,
+                    "target_overs": 20,
+                    "super_over": "N",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 1,
+                    "inning": 1,
+                    "batting_team": "Chennai Super Kings",
+                    "bowling_team": "Mumbai Indians",
+                    "over": 19,
+                    "ball": 1,
+                    "batter": "MS Dhoni",
+                    "bowler": "JJ Bumrah",
+                    "non_striker": "RA Jadeja",
+                    "batsman_runs": 6,
+                    "extra_runs": 0,
+                    "total_runs": 6,
+                    "wide_runs": 0,
+                    "noball_runs": 0,
+                    "bye_runs": 0,
+                    "legbye_runs": 0,
+                    "penalty_runs": 0,
+                    "extras_type": "",
+                    "is_wicket": 0,
+                    "player_dismissed": None,
+                    "dismissal_kind": None,
+                    "fielder": None,
+                    "is_super_over": False,
+                }
+            ]
+        ),
+        matches,
+    )
+    bat_inn = compute_batting_innings(deliveries)
+    summary = summarize_batting(bat_inn, ["player_name"])
+    assert int(summary["not_outs"].iloc[0]) == 1
+    assert int(summary["dismissals"].iloc[0]) == 0
+    assert pd.isna(summary["batting_average"].iloc[0])
+    assert float(summary["strike_rate"].iloc[0]) == 600.0
+
+
+def test_ties_in_rank():
+    """Tied players receive identical RANK and DENSE_RANK values."""
+    df = pd.DataFrame(
+        [
+            {"player_name": "A", "wickets": 200},
+            {"player_name": "B", "wickets": 187},
+            {"player_name": "C", "wickets": 187},
+            {"player_name": "D", "wickets": 170},
+        ]
+    )
+    ranked = add_ranks(df, "wickets", "wickets")
+    assert list(ranked["wickets_rank"]) == [1, 2, 2, 4]
+    assert list(ranked["wickets_dense_rank"]) == [1, 2, 2, 3]
+
+
+def test_missing_or_zero_balls_data():
+    """Zero or missing balls/wickets denominators must return None safely without ZeroDivisionError."""
+    assert safe_divide(12, 0, scale=100.0) is None
+    assert safe_divide(20, None, scale=6.0) is None
+    assert safe_divide(20, float("nan"), scale=6.0) is None
+    assert math.isclose(safe_divide(30, 15, scale=100.0), 200.0)
+
+    # Wide-only delivery means 0 balls faced and 0 legal balls
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 2,
+                    "season": "2024",
+                    "city": None,
+                    "date": "2024-04-02",
+                    "match_type": "League",
+                    "player_of_match": None,
+                    "venue": "Wankhede",
+                    "team1": "Mumbai Indians",
+                    "team2": "Royal Challengers Bangalore",
+                    "toss_winner": "Mumbai Indians",
+                    "toss_decision": "field",
+                    "winner": "Mumbai Indians",
+                    "result": "wickets",
+                    "result_margin": 5,
+                    "target_runs": 150,
+                    "target_overs": 20,
+                    "super_over": "N",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 2,
+                    "inning": 1,
+                    "batting_team": "Royal Challengers Bangalore",
+                    "bowling_team": "Mumbai Indians",
+                    "over": 0,
+                    "ball": 1,
+                    "batter": "Batter X",
+                    "bowler": "Bowler Y",
+                    "non_striker": "Batter Z",
+                    "batsman_runs": 0,
+                    "extra_runs": 1,
+                    "total_runs": 1,
+                    "wide_runs": 1,
+                    "noball_runs": 0,
+                    "bye_runs": 0,
+                    "legbye_runs": 0,
+                    "penalty_runs": 0,
+                    "extras_type": "wides",
+                    "is_wicket": 0,
+                    "player_dismissed": None,
+                    "dismissal_kind": None,
+                    "fielder": None,
+                    "is_super_over": False,
+                }
+            ]
+        ),
+        matches,
+    )
+    bat = summarize_batting(compute_batting_innings(deliveries), ["player_name"])
+    bowl = summarize_bowling(compute_bowling_innings(deliveries), ["player_name"])
+    assert int(bat["balls_faced"].iloc[0]) == 0
+    assert pd.isna(bat["strike_rate"].iloc[0])
+    assert int(bowl["legal_balls"].iloc[0]) == 0
+    assert pd.isna(bowl["economy_rate"].iloc[0])
+
+
+def test_five_players_match_official_stats():
+    """Generated career Power BI tables match the 5 benchmark players against official IPL stats."""
+    powerbi_dir = BASE_DIR / "data" / "powerbi"
+    bat_career = pd.read_csv(powerbi_dir / "fact_batting_career.csv")
+    bowl_career = pd.read_csv(powerbi_dir / "fact_bowling_career.csv")
+    verification = verify_five_players(bat_career, bowl_career)
+    assert (verification["status"] == "PASS").all(), verification.to_string()

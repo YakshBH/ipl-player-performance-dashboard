@@ -1,0 +1,16 @@
+team_id,team_name,short_code,is_active
+1,Chennai Super Kings,CSK,True
+2,Deccan Chargers,DCH,False
+3,Delhi Capitals,DC,True
+4,Gujarat Lions,GL,False
+5,Gujarat Titans,GT,True
+6,Kochi Tuskers Kerala,KTK,False
+7,Kolkata Knight Riders,KKR,True
+8,Lucknow Super Giants,LSG,True
+9,Mumbai Indians,MI,True
+10,Pune Warriors,PW,False
+11,Punjab Kings,PBKS,True
+12,Rajasthan Royals,RR,True
+13,Rising Pune Supergiant,RPS,False
+14,Royal Challengers Bengaluru,RCB,True
+15,Sunrisers Hyderabad,SRH,True

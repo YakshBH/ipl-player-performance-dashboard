@@ -1,0 +1,49 @@
+# IPL Player Performance Dashboard (Project #21)
+
+A simple, end-to-end **Python + Oracle SQL + Streamlit** analytics project covering IPL match and ball-by-ball data from **2008 to 2026** (1,243 matches, 295,557 regular-innings deliveries, 806 players).
+
+## Project Structure
+```text
+IPL-Simple-Project-21/
+├── app.py                          # Interactive Streamlit Dashboard (4 pages)
+├── run_project.py                  # Single command to run ETL, SQL checks, charts & tests
+├── data/
+│   ├── raw/                        # Raw IPL matches.csv, deliveries.csv, player_metadata.csv
+│   └── powerbi/                    # Cleaned star-schema CSVs (also used by Streamlit & Oracle)
+├── src/
+│   ├── etl_pipeline.py             # Python cleaning, aggregation, edge-case handling & verification
+│   ├── sql_verification.py         # Local SQL verification (RANK, DENSE_RANK, NULLIF, 5-player check)
+│   └── generate_charts.py          # Generates 4 PNG charts in reports/charts/
+├── notebooks/
+│   └── 01_ipl_player_analysis.ipynb # Interactive EDA, edge-case audit & plots
+├── sql/
+│   ├── 01_ddl.sql                  # Oracle DDL (star schema tables & foreign keys)
+│   ├── 02_load_guide.md            # Oracle SQL Developer / SQL*Loader import guide
+│   ├── 03_analytics_queries.sql    # GROUP BY, RANK, DENSE_RANK, NULLIF & 5-player verification
+│   └── 04_views.sql                # Oracle reporting views
+├── powerbi/
+│   └── POWERBI_BUILD_GUIDE.md      # Optional guide + DAX measures for Power BI Desktop
+├── docs/
+│   ├── problem_statement_and_kpis.md
+│   └── star_schema.md
+├── reports/
+│   ├── charts/                     # Generated PNG summary charts
+│   ├── five_player_verification.csv
+│   ├── data_quality_report.md
+│   └── insights_summary.md
+├── tests/
+│   └── test_pipeline.py            # Automated tests for not-outs, rank ties, zero balls & 5 players
+└── requirements.txt
+```
+
+## Quickstart
+1. **Launch the Interactive Streamlit Dashboard**:
+   ```powershell
+   streamlit run app.py
+   ```
+2. **Run the Full Data Pipeline, SQL Checks, Charts & Tests**:
+   ```powershell
+   python run_project.py
+   ```
+3. **Run Oracle SQL Scripts** (optional database layer):
+   Execute [sql/01_ddl.sql](sql/01_ddl.sql), load the CSVs using [sql/02_load_guide.md](sql/02_load_guide.md), then run [sql/04_views.sql](sql/04_views.sql) and [sql/03_analytics_queries.sql](sql/03_analytics_queries.sql).

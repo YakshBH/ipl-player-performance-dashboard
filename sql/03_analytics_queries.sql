@@ -1,0 +1,108 @@
+-- ============================================================================
+-- IPL Player Performance Dashboard (Project #21) - Oracle Analytics Queries
+-- Demonstrates GROUP BY, RANK(), DENSE_RANK(), NULLIF (edge-case safety),
+-- not-out average calculation, tied ranks, and 5-player verification.
+-- ============================================================================
+
+-- 1. Career Batting Leaderboard computed from match-level grain
+--    Handles Not-Out Innings (NULLIF on dismissals) & Missing Balls (NULLIF on balls_faced)
+SELECT
+    p.player_name,
+    p.full_name,
+    SUM(m.batting_innings) AS innings,
+    SUM(m.not_out)         AS not_outs,
+    SUM(m.dismissed)       AS dismissals,
+    SUM(m.runs)            AS total_runs,
+    SUM(m.balls_faced)     AS balls_faced,
+    ROUND(SUM(m.runs) / NULLIF(SUM(m.dismissed), 0), 2)         AS batting_average,
+    ROUND((SUM(m.runs) * 100.0) / NULLIF(SUM(m.balls_faced), 0), 2) AS strike_rate,
+    RANK()       OVER (ORDER BY SUM(m.runs) DESC)               AS runs_rank,
+    DENSE_RANK() OVER (ORDER BY SUM(m.runs) DESC)               AS runs_dense_rank
+FROM fact_player_match_stats m
+JOIN dim_player p ON m.player_id = p.player_id
+WHERE m.batting_innings > 0
+GROUP BY p.player_name, p.full_name
+ORDER BY total_runs DESC
+FETCH FIRST 15 ROWS ONLY;
+
+-- 2. Career Bowling Leaderboard showing Tied Ranks (e.g., Ashwin & Bumrah tied at 187 wkts)
+SELECT
+    p.player_name,
+    p.full_name,
+    SUM(m.bowling_innings) AS innings,
+    SUM(m.legal_balls)     AS legal_balls,
+    SUM(m.runs_conceded)   AS runs_conceded,
+    SUM(m.wickets)         AS total_wickets,
+    ROUND(SUM(m.runs_conceded) / NULLIF(SUM(m.wickets), 0), 2)        AS bowling_average,
+    ROUND((SUM(m.runs_conceded) * 6.0) / NULLIF(SUM(m.legal_balls), 0), 2) AS economy_rate,
+    RANK()       OVER (ORDER BY SUM(m.wickets) DESC)                  AS wickets_rank,
+    DENSE_RANK() OVER (ORDER BY SUM(m.wickets) DESC)                  AS wickets_dense_rank
+FROM fact_player_match_stats m
+JOIN dim_player p ON m.player_id = p.player_id
+WHERE m.bowling_innings > 0
+GROUP BY p.player_name, p.full_name
+ORDER BY total_wickets DESC, economy_rate ASC
+FETCH FIRST 15 ROWS ONLY;
+
+-- 3. Top 3 Batters (Orange Cap Contenders) per Season
+SELECT *
+FROM (
+    SELECT
+        season_year,
+        player_name,
+        team_name,
+        runs,
+        batting_average,
+        strike_rate,
+        RANK() OVER (PARTITION BY season_year ORDER BY runs DESC) AS season_rank
+    FROM fact_player_season_stats
+    WHERE runs > 0
+)
+WHERE season_rank <= 3
+ORDER BY season_year DESC, season_rank ASC;
+
+-- 4. Top 3 Bowlers (Purple Cap Contenders) per Season
+SELECT *
+FROM (
+    SELECT
+        season_year,
+        player_name,
+        team_name,
+        wickets,
+        economy_rate,
+        bowling_average,
+        RANK() OVER (PARTITION BY season_year ORDER BY wickets DESC, economy_rate ASC) AS season_rank
+    FROM fact_player_season_stats
+    WHERE wickets > 0
+)
+WHERE season_rank <= 3
+ORDER BY season_year DESC, season_rank ASC;
+
+-- 5. Five-Player Verification Query (Cross-check against Official IPL Career Stats)
+SELECT
+    p.player_name,
+    p.full_name,
+    NVL(b.runs, 0)         AS career_runs,
+    b.batting_average,
+    b.strike_rate,
+    NVL(w.wickets, 0)      AS career_wickets,
+    w.economy_rate
+FROM dim_player p
+LEFT JOIN fact_batting_career b ON p.player_id = b.player_id
+LEFT JOIN fact_bowling_career w ON p.player_id = w.player_id
+WHERE p.player_name IN ('V Kohli', 'RG Sharma', 'MS Dhoni', 'YS Chahal', 'JJ Bumrah')
+ORDER BY NVL(b.runs, 0) DESC;
+
+-- 6. Edge-Case Audit Query: Players with 0 Dismissals (Not-Out Only) or 0 Balls Faced
+SELECT
+    player_name,
+    batting_innings,
+    not_outs,
+    dismissals,
+    runs,
+    balls_faced,
+    batting_average,
+    strike_rate
+FROM fact_batting_career
+WHERE dismissals = 0 OR balls_faced = 0
+ORDER BY runs DESC;

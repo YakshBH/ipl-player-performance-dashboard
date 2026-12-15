@@ -1,0 +1,67 @@
+-- ============================================================================
+-- IPL Player Performance Dashboard (Project #21) - Oracle Views
+-- ============================================================================
+
+CREATE OR REPLACE VIEW vw_player_career_card AS
+SELECT
+    p.player_id,
+    p.player_name,
+    p.full_name,
+    p.primary_role,
+    NVL(b.batting_matches, 0)      AS batting_matches,
+    NVL(b.batting_innings, 0)      AS batting_innings,
+    NVL(b.not_outs, 0)             AS not_outs,
+    NVL(b.runs, 0)                 AS career_runs,
+    NVL(b.highest_score, 0)        AS highest_score,
+    b.batting_average              AS career_batting_avg,
+    b.strike_rate                  AS career_strike_rate,
+    NVL(b.fours, 0)                AS career_fours,
+    NVL(b.sixes, 0)                AS career_sixes,
+    NVL(b.fifties, 0)              AS career_fifties,
+    NVL(b.hundreds, 0)             AS career_hundreds,
+    b.runs_rank,
+    NVL(w.wickets, 0)              AS career_wickets,
+    w.overs                        AS career_overs,
+    w.bowling_average              AS career_bowling_avg,
+    w.economy_rate                 AS career_economy,
+    w.best_bowling_figures,
+    w.wickets_rank
+FROM dim_player p
+LEFT JOIN fact_batting_career b ON p.player_id = b.player_id
+LEFT JOIN fact_bowling_career w ON p.player_id = w.player_id;
+
+CREATE OR REPLACE VIEW vw_top_batters_by_season AS
+SELECT
+    s.season_year,
+    s.player_name,
+    s.team_name,
+    s.batting_innings,
+    s.not_outs,
+    s.runs,
+    s.highest_score,
+    s.batting_average,
+    s.strike_rate,
+    s.fours,
+    s.sixes,
+    s.season_runs_rank,
+    s.season_runs_dense_rank
+FROM fact_player_season_stats s
+WHERE s.runs > 0;
+
+CREATE OR REPLACE VIEW vw_top_bowlers_by_season AS
+SELECT
+    s.season_year,
+    s.player_name,
+    s.team_name,
+    s.bowling_innings,
+    s.overs,
+    s.bowling_runs_conceded,
+    s.wickets,
+    s.bowling_average,
+    s.economy_rate,
+    s.bowling_strike_rate,
+    s.best_bowling_figures,
+    s.season_wickets_rank,
+    s.season_wickets_dense_rank
+FROM fact_player_season_stats s
+WHERE s.wickets > 0;

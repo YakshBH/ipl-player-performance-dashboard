@@ -1,0 +1,6 @@
+player_name,full_name,calc_runs,official_runs,calc_batting_avg,official_batting_avg,calc_strike_rate,official_strike_rate,calc_wickets,official_wickets,calc_economy,official_economy,status
+V Kohli,Virat Kohli,9336,9336,40.42,40.42,134.8,134.8,4,4,8.8,8.8,PASS
+RG Sharma,Rohit Sharma,7329,7329,29.91,29.91,132.92,132.92,15,15,8.02,8.02,PASS
+MS Dhoni,MS Dhoni,5439,5439,38.3,38.3,137.45,137.45,0,0,,,PASS
+YS Chahal,Yuzvendra Chahal,37,37,5.29,5.29,43.02,43.02,233,233,8.05,8.05,PASS
+JJ Bumrah,Jasprit Bumrah,75,75,9.38,9.38,87.21,87.21,187,187,7.34,7.34,PASS

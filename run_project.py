@@ -1,0 +1,47 @@
+"""
+Single-command entrypoint for IPL Player Performance Dashboard (Project #21).
+
+Runs:
+1. Python ETL & CSV generation (data/powerbi/*.csv)
+2. Local SQL verification against the star-schema CSVs
+3. Chart generation (reports/charts/*.png)
+4. Pytest verification suite
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+from src.etl_pipeline import run_pipeline
+from src.generate_charts import generate_all_charts
+from src.sql_verification import run_sql_checks
+
+
+def main() -> int:
+    print("1/4 Running Python ETL & CSV export...")
+    summary = run_pipeline()
+    for k, v in summary.items():
+        print(f"    {k}: {v}")
+
+    print("\n2/4 Running SQL verification queries (RANK, DENSE_RANK, NULLIF, 5-player check)...")
+    sql_results = run_sql_checks()
+    print(sql_results["five_players"].to_string(index=False))
+
+    print("\n3/4 Generating visual charts in reports/charts/...")
+    charts = generate_all_charts()
+    for chart in charts:
+        print(f"    Created {chart.name}")
+
+    print("\n4/4 Running pytest edge-case & benchmark suite...")
+    res = subprocess.run(
+        [sys.executable, "-m", "pytest", "-v"],
+        cwd=Path(__file__).resolve().parent,
+        check=False,
+    )
+    return res.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
