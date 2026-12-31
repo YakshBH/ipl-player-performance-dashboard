@@ -242,6 +242,8 @@ def main() -> None:
 
         with col_bat:
             st.subheader("Top 10 Run Scorers")
+            min_bat_inn = st.slider("Min Batting Innings", min_value=1, max_value=100, value=1, step=5, key="min_bat_inn")
+            bat_filtered = bat_filtered[bat_filtered["innings"] >= min_bat_inn]
             if not bat_filtered.empty:
                 top_b = bat_filtered.head(10).sort_values("runs", ascending=True)
                 fig_b = px.bar(
