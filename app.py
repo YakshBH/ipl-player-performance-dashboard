@@ -399,6 +399,19 @@ def main() -> None:
         fig_trend.update_traces(textposition="top center")
         st.plotly_chart(fig_trend, use_container_width=True)
 
+        purple_hist = all_ps[all_ps["season_wickets_rank"] == 1].drop_duplicates("season_year").sort_values("season_year")
+        fig_ptrend = px.line(
+            purple_hist,
+            x="season_year",
+            y="wickets",
+            markers=True,
+            text="player_name",
+            hover_data=["team_name", "economy_rate", "bowling_average"],
+            title="Highest Individual Season Wicket Total by Year",
+        )
+        fig_ptrend.update_traces(textposition="top center")
+        st.plotly_chart(fig_ptrend, use_container_width=True)
+
     # ------------------------------------------------------------------
     # PAGE 3: Head-to-Head Comparison
     # ------------------------------------------------------------------
