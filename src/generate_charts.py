@@ -8,9 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-POWERBI_DIR = BASE_DIR / "data" / "powerbi"
-CHARTS_DIR = BASE_DIR / "reports" / "charts"
+from src.config import CHARTS_DIR, POWERBI_DIR
 
 
 def generate_all_charts(powerbi_dir: Path = POWERBI_DIR, charts_dir: Path = CHARTS_DIR) -> list[Path]:
