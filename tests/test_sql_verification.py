@@ -29,3 +29,8 @@ def test_sql_season_leaders_coverage():
     leaders = res["season_leaders"]
     assert len(leaders) == 10
     assert int(leaders["season_year"].max()) == 2026
+
+def test_sql_top_batters_and_bowlers_return_top_10():
+    res = run_sql_checks()
+    assert len(res["top_batters"]) == 10
+    assert len(res["top_bowlers"]) == 10
