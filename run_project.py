@@ -54,18 +54,21 @@ def main() -> int:
     sql_results = run_sql_checks()
     print(sql_results["five_players"].to_string(index=False))
 
-    print("\n3/4 Generating visual charts in reports/charts/...")
-    charts = generate_all_charts()
-    for chart in charts:
-        print(f"    Created {chart.name}")
+    if not args.skip_charts:
+        print("\n3/4 Generating visual charts in reports/charts/...")
+        charts = generate_all_charts()
+        for chart in charts:
+            print(f"    Created {chart.name}")
 
-    print("\n4/4 Running pytest edge-case & benchmark suite...")
-    res = subprocess.run(
-        [sys.executable, "-m", "pytest", "-v"],
-        cwd=Path(__file__).resolve().parent,
-        check=False,
-    )
-    return res.returncode
+    if not args.skip_tests:
+        print("\n4/4 Running pytest edge-case & benchmark suite...")
+        res = subprocess.run(
+            [sys.executable, "-m", "pytest", "-v"],
+            cwd=Path(__file__).resolve().parent,
+            check=False,
+        )
+        return res.returncode
+    return 0
 
 
 if __name__ == "__main__":
