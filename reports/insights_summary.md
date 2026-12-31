@@ -26,3 +26,6 @@
 7. **Toss Decision & Match Award Leaders (2008–2026)**:
    - Captains overwhelmingly preferred **fielding first** (`825` matches, `66.37%`) over batting first (`418` matches, `33.63%`), with toss winners winning `634` of `1,243` matches (`51.01%`).
    - **AB de Villiers** leads all-time Player of the Match awards with `25`, ahead of **CH Gayle** (`22`), **V Kohli** (`22`), **RG Sharma** (`21`), and **MS Dhoni** (`18`).
+
+8. **1,000+ Runs & 50+ Wickets All-Rounder Club**:
+   - Only **11 players** in IPL history achieved both `1,000+` career runs and `50+` career wickets, led by **SR Watson** (`3,874` runs / `92` wickets), **RA Jadeja** (`3,526` / `180`), and **SP Narine** (`1,820` / `207`).
