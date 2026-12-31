@@ -10,12 +10,15 @@ Runs:
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 from pathlib import Path
 
 import pandas as pd
-from src.etl_pipeline import POWERBI_DIR, run_pipeline
+from src.config import POWERBI_DIR, REPORTS_DIR
+from src.etl_pipeline import run_pipeline
+from src.exporter import export_data_quality_summary
 from src.validators import run_all_validations
 from src.generate_charts import generate_all_charts
 from src.sql_verification import run_sql_checks
@@ -35,6 +38,9 @@ def main() -> int:
     )
     assert all(val_status.values()), f"Validation failed: {val_status}"
     print("    validations:", val_status)
+    bat_c = pd.read_csv(POWERBI_DIR / "fact_batting_career.csv")
+    bowl_c = pd.read_csv(POWERBI_DIR / "fact_bowling_career.csv")
+    export_data_quality_summary(summary, val_status, bat_c, bowl_c, REPORTS_DIR / "data_quality_summary.json")
 
     print("\n2/4 Running SQL verification queries (RANK, DENSE_RANK, NULLIF, 5-player check)...")
     sql_results = run_sql_checks()
