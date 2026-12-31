@@ -16,6 +16,7 @@ import plotly.express as px
 import streamlit as st
 
 from src.etl_pipeline import run_pipeline, safe_divide
+from src.sql_verification import run_sql_checks
 
 BASE_DIR = Path(__file__).resolve().parent
 POWERBI_DIR = BASE_DIR / "data" / "powerbi"
@@ -630,6 +631,11 @@ def main() -> None:
             ]
         )
         st.dataframe(schema_rows, use_container_width=True, hide_index=True)
+
+        with st.expander("Run Live SQL Star-Schema Parity Check"):
+            sql_res = run_sql_checks(POWERBI_DIR)
+            st.markdown("**SQL Top 10 Season Cap Leaders**")
+            st.dataframe(sql_res["season_leaders"], use_container_width=True, hide_index=True)
 
 
 if __name__ == "__main__":
