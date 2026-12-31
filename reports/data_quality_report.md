@@ -35,3 +35,12 @@ All 5 benchmark players matched official IPL career records (`reports/five_playe
 | **MS Dhoni** | `5439` / `5439` | `38.30` | `137.45` | `0` | `NULL` | **PASS** |
 | **YS Chahal** | `37` / `37` | `5.29` | `43.02` | `233` | `8.05` | **PASS** |
 | **JJ Bumrah** | `75` / `75` | `9.38` | `87.21` | `187` | `7.34` | **PASS** |
+
+## 5. Automated Star-Schema Integrity Checks
+Every run of `python run_project.py` enforces 6 automated invariants via `src/validators.py`:
+1. `unique_matches`: No duplicate `match_id` rows in `dim_match.csv`.
+2. `non_negative_metrics`: Zero negative run, ball, or wicket counters.
+3. `season_range`: All seasons validated within `2008–2026`.
+4. `not_out_consistency`: `not_outs + dismissals == batting_innings` for every batter.
+5. `overs_notation`: Cricket overs strings match exact legal ball counts.
+6. `rank_ordering`: `DENSE_RANK <= RANK` across all tied leaderboards.
