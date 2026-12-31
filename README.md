@@ -69,3 +69,12 @@ IPL-Simple-Project-21/
 | Not-out innings | `batting_average = runs / dismissals`; `NULL` when `dismissals = 0` |
 | Ties in rank | Both `RANK()` (`min`) and `DENSE_RANK()` (`dense`) computed |
 | Missing / zero balls | `safe_divide()` and SQL `NULLIF(..., 0)` avoid divide-by-zero |
+
+## 5-Player Official Reconciliation
+| Player | Runs | Batting Avg | Strike Rate | Wickets | Economy |
+|---|---:|---:|---:|---:|---:|
+| V Kohli | 9,336 | 40.42 | 134.80 | 4 | 8.80 |
+| RG Sharma | 7,329 | 29.91 | 132.92 | 15 | 8.02 |
+| MS Dhoni | 5,439 | 38.30 | 137.45 | 0 | N/A |
+| YS Chahal | 37 | 5.29 | 43.02 | 233 | 8.05 |
+| JJ Bumrah | 75 | 9.38 | 87.21 | 187 | 7.34 |
