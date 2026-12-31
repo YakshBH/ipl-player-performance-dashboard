@@ -120,3 +120,10 @@ FROM fact_batting_career
 WHERE runs >= 1000
 ORDER BY boundary_pct DESC
 FETCH FIRST 10 ROWS ONLY;
+
+-- 9. Most Economical Bowlers (Minimum 500 Legal Balls Bowled)
+SELECT player_name, overs, wickets, economy_rate, bowling_average, bowling_strike_rate
+FROM fact_bowling_career
+WHERE legal_balls >= 500
+ORDER BY economy_rate ASC
+FETCH FIRST 10 ROWS ONLY;
