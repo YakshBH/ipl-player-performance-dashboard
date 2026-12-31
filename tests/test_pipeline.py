@@ -309,3 +309,68 @@ def test_retired_hurt_not_counted_as_dismissal():
     bat = summarize_batting(compute_batting_innings(deliveries), ['player_name'])
     assert int(bat["dismissals"].iloc[0]) == 0
     assert int(bat["not_outs"].iloc[0]) == 1
+
+def test_run_out_does_not_credit_bowler_wicket():
+    """Run-outs count as batter dismissals but not bowler wickets."""
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 101,
+                    "season": "2024",
+                    "city": "Bengaluru",
+                    "date": "2024-04-12",
+                    "match_type": "League",
+                    "player_of_match": "P1",
+                    "venue": "Chinnaswamy",
+                    "team1": "Royal Challengers Bangalore",
+                    "team2": "Chennai Super Kings",
+                    "toss_winner": "Chennai Super Kings",
+                    "toss_decision": "field",
+                    "winner": "Chennai Super Kings",
+                    "result": "wickets",
+                    "result_margin": 4,
+                    "target_runs": 175,
+                    "target_overs": 20,
+                    "super_over": "N",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 101,
+                    "inning": 1,
+                    "batting_team": "Royal Challengers Bangalore",
+                    "bowling_team": "Chennai Super Kings",
+                    "over": 10,
+                    "ball": 4,
+                    "batter": "V Kohli",
+                    "bowler": "RA Jadeja",
+                    "non_striker": "F du Plessis",
+                    "batsman_runs": 1,
+                    "extra_runs": 0,
+                    "total_runs": 1,
+                    "wide_runs": 0,
+                    "noball_runs": 0,
+                    "bye_runs": 0,
+                    "legbye_runs": 0,
+                    "penalty_runs": 0,
+                    "extras_type": "",
+                    "is_wicket": 1,
+                    "player_dismissed": "V Kohli",
+                    "dismissal_kind": "run out",
+                    "fielder": "MS Dhoni",
+                    "is_super_over": False,
+                }
+            ]
+        ),
+        matches,
+    )
+    bat = summarize_batting(compute_batting_innings(deliveries), ['player_name'])
+    bowl = summarize_bowling(compute_bowling_innings(deliveries), ['player_name'])
+    assert int(bat["dismissals"].iloc[0]) == 1
+    assert int(bowl["wickets"].iloc[0]) == 0
