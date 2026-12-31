@@ -245,3 +245,67 @@ def test_super_overs_excluded_from_career_totals():
         matches,
     )
     assert len(deliveries) == 0
+
+def test_retired_hurt_not_counted_as_dismissal():
+    """A batter leaving retired hurt keeps not_out=1 and dismissed=0."""
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 100,
+                    "season": "2024",
+                    "city": "Mumbai",
+                    "date": "2024-04-10",
+                    "match_type": "League",
+                    "player_of_match": "P1",
+                    "venue": "Wankhede",
+                    "team1": "Mumbai Indians",
+                    "team2": "Delhi Daredevils",
+                    "toss_winner": "Mumbai Indians",
+                    "toss_decision": "bat",
+                    "winner": "Mumbai Indians",
+                    "result": "runs",
+                    "result_margin": 12,
+                    "target_runs": 190,
+                    "target_overs": 20,
+                    "super_over": "N",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 100,
+                    "inning": 1,
+                    "batting_team": "Mumbai Indians",
+                    "bowling_team": "Delhi Daredevils",
+                    "over": 5,
+                    "ball": 2,
+                    "batter": "SA Yadav",
+                    "bowler": "AR Patel",
+                    "non_striker": "RG Sharma",
+                    "batsman_runs": 4,
+                    "extra_runs": 0,
+                    "total_runs": 4,
+                    "wide_runs": 0,
+                    "noball_runs": 0,
+                    "bye_runs": 0,
+                    "legbye_runs": 0,
+                    "penalty_runs": 0,
+                    "extras_type": "",
+                    "is_wicket": 1,
+                    "player_dismissed": "SA Yadav",
+                    "dismissal_kind": "retired hurt",
+                    "fielder": None,
+                    "is_super_over": False,
+                }
+            ]
+        ),
+        matches,
+    )
+    bat = summarize_batting(compute_batting_innings(deliveries), ['player_name'])
+    assert int(bat["dismissals"].iloc[0]) == 0
+    assert int(bat["not_outs"].iloc[0]) == 1
