@@ -92,3 +92,12 @@ SELECT p.player_id, p.player_name, p.full_name, p.primary_role,
        s.wickets, s.economy_rate, s.season_runs_rank, s.season_wickets_rank
 FROM fact_player_season_stats s
 JOIN dim_player p ON s.player_id = p.player_id;
+
+CREATE OR REPLACE VIEW vw_all_rounder_leaders AS
+SELECT p.player_id, p.player_name, p.full_name,
+       b.runs, b.batting_average, b.strike_rate,
+       w.wickets, w.economy_rate, w.bowling_average
+FROM dim_player p
+JOIN fact_batting_career b ON p.player_id = b.player_id
+JOIN fact_bowling_career w ON p.player_id = w.player_id
+WHERE b.runs >= 1000 AND w.wickets >= 50;
