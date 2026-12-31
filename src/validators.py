@@ -23,3 +23,11 @@ def validate_not_out_consistency(fact_batting: pd.DataFrame) -> bool:
     """Verify not_outs + dismissals equals batting_innings for every batter."""
     lhs = fact_batting["not_outs"] + fact_batting["dismissals"]
     return bool((lhs == fact_batting["batting_innings"]).all())
+
+def validate_overs_notation(fact_bowling: pd.DataFrame) -> bool:
+    """Verify cricket overs string matches legal_balls (e.g., 672.5 -> 672*6 + 5 == 4037)."""
+    for balls, ov in zip(fact_bowling['legal_balls'], fact_bowling['overs']):
+        whole, rem = str(ov).split('.')
+        if int(whole) * 6 + int(rem) != int(balls):
+            return False
+    return True
