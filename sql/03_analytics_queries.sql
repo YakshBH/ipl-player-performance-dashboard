@@ -143,3 +143,9 @@ JOIN fact_player_match_stats pm ON m.match_id = pm.match_id
 GROUP BY m.venue
 ORDER BY total_matches DESC
 FETCH FIRST 15 ROWS ONLY;
+
+-- 12. Head-to-Head Season Comparison (V Kohli vs RG Sharma)
+SELECT season_year, player_name, team_name, runs, batting_average, strike_rate, wickets
+FROM fact_player_season_stats
+WHERE player_name IN ('V Kohli', 'RG Sharma')
+ORDER BY season_year DESC, runs DESC;
