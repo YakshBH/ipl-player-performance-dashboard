@@ -381,3 +381,67 @@ def test_team_normalization_merges_historical_franchises():
     s = pd.Series(["Royal Challengers Bangalore", "Delhi Daredevils", "Kings XI Punjab"])
     out = list(normalize_team(s))
     assert out == ["Royal Challengers Bengaluru", "Delhi Capitals", "Punjab Kings"]
+
+def test_byes_and_legbyes_excluded_from_bowler_runs_conceded():
+    """Byes and legbyes do not count against bowler runs_conceded."""
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 102,
+                    "season": "2024",
+                    "city": "Kolkata",
+                    "date": "2024-04-14",
+                    "match_type": "League",
+                    "player_of_match": "P1",
+                    "venue": "Eden Gardens",
+                    "team1": "Kolkata Knight Riders",
+                    "team2": "Mumbai Indians",
+                    "toss_winner": "Kolkata Knight Riders",
+                    "toss_decision": "bat",
+                    "winner": "Kolkata Knight Riders",
+                    "result": "runs",
+                    "result_margin": 8,
+                    "target_runs": 180,
+                    "target_overs": 20,
+                    "super_over": "N",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 102,
+                    "inning": 1,
+                    "batting_team": "Kolkata Knight Riders",
+                    "bowling_team": "Mumbai Indians",
+                    "over": 1,
+                    "ball": 1,
+                    "batter": "SP Narine",
+                    "bowler": "JJ Bumrah",
+                    "non_striker": "PD Salt",
+                    "batsman_runs": 0,
+                    "extra_runs": 4,
+                    "total_runs": 4,
+                    "wide_runs": 0,
+                    "noball_runs": 0,
+                    "bye_runs": 0,
+                    "legbye_runs": 4,
+                    "penalty_runs": 0,
+                    "extras_type": "legbyes",
+                    "is_wicket": 0,
+                    "player_dismissed": None,
+                    "dismissal_kind": None,
+                    "fielder": None,
+                    "is_super_over": False,
+                }
+            ]
+        ),
+        matches,
+    )
+    bowl = summarize_bowling(compute_bowling_innings(deliveries), ['player_name'])
+    assert int(bowl["bowling_runs_conceded"].iloc[0]) == 0
+    assert int(bowl["dot_balls"].iloc[0]) == 1
