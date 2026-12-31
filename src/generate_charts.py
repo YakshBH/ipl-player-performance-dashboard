@@ -119,6 +119,21 @@ def generate_all_charts(powerbi_dir: Path = POWERBI_DIR, charts_dir: Path = CHAR
     plt.close(fig)
     created.append(p4)
 
+    # 5. Batting Average vs Strike Rate Scatter (Min 1,500 Career Runs)
+    qualified = bat[bat["runs"] >= 1500].dropna(subset=["batting_average", "strike_rate"])
+    fig, ax = plt.subplots(figsize=(10, 6))
+    ax.scatter(qualified["batting_average"], qualified["strike_rate"], s=qualified["runs"] / 25, alpha=0.7, color="#1f4e78", edgecolors="white")
+    for _, r in qualified.head(12).iterrows():
+        ax.annotate(r["player_name"], (r["batting_average"], r["strike_rate"]), fontsize=8, xytext=(4, 3), textcoords="offset points")
+    ax.set_title("IPL Batters (1,500+ Runs): Batting Average vs Strike Rate", fontsize=13, fontweight="bold")
+    ax.set_xlabel("Batting Average")
+    ax.set_ylabel("Strike Rate")
+    plt.tight_layout()
+    p5 = charts_dir / "05_avg_vs_strike_rate.png"
+    fig.savefig(p5, dpi=150)
+    plt.close(fig)
+    created.append(p5)
+
     return created
 
 
