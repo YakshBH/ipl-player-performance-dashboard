@@ -54,3 +54,11 @@ IPL-Simple-Project-21/
 ## Live Links
 - **Interactive Streamlit Dashboard:** https://ipl-player-performance-dashboard.streamlit.app/
 - **GitHub Repository:** https://github.com/YakshBH/ipl-player-performance-dashboard
+
+## Tech Stack
+| Layer | Tools |
+|---|---|
+| Data Cleaning & ETL | Python, pandas, NumPy |
+| Relational Warehouse & SQL | Oracle SQL (DDL, Views, Window Functions), SQLite verification |
+| Interactive Visualization | Streamlit, Plotly, Matplotlib |
+| Quality Assurance | pytest, automated 5-player benchmark reconciliation |
