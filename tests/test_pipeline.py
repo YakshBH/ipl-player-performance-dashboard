@@ -374,3 +374,10 @@ def test_run_out_does_not_credit_bowler_wicket():
     bowl = summarize_bowling(compute_bowling_innings(deliveries), ['player_name'])
     assert int(bat["dismissals"].iloc[0]) == 1
     assert int(bowl["wickets"].iloc[0]) == 0
+
+def test_team_normalization_merges_historical_franchises():
+    """Historical team names map to standardized franchise names."""
+    from src.etl_pipeline import normalize_team
+    s = pd.Series(["Royal Challengers Bangalore", "Delhi Daredevils", "Kings XI Punjab"])
+    out = list(normalize_team(s))
+    assert out == ["Royal Challengers Bengaluru", "Delhi Capitals", "Punjab Kings"]
