@@ -511,3 +511,14 @@ def test_non_striker_run_out_without_facing_ball():
     assert int(bat.loc["R Parag", "dismissals"]) == 1
     assert int(bat.loc["R Parag", "balls_faced"]) == 0
     assert pd.isna(bat.loc["R Parag", "strike_rate"])
+
+def test_best_bowling_figures_tiebreaker_prefers_fewer_runs():
+    """When wickets are tied across spells, fewer runs conceded is chosen as best figures."""
+    df = pd.DataFrame(
+        [
+            {"match_id": 1, "player_name": "Bowler A", "bowling_innings": 1, "legal_balls": 24, "runs_conceded": 28, "wickets": 3, "dot_balls": 10},
+            {"match_id": 2, "player_name": "Bowler A", "bowling_innings": 1, "legal_balls": 24, "runs_conceded": 14, "wickets": 3, "dot_balls": 12},
+        ]
+    )
+    out = summarize_bowling(df, ["player_name"])
+    assert out.iloc[0]["best_bowling_figures"] == "3/14"
