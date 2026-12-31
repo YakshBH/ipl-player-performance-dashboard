@@ -11,3 +11,7 @@ def safe_divide(numerator: float, denominator: float, scale: float = 1.0, decima
     if numerator is None or pd.isna(numerator):
         return None
     return round((float(numerator) * scale) / float(denominator), decimals)
+
+def compute_batting_average(runs: int | float, dismissals: int | float) -> float | None:
+    """Return batting average (runs / dismissals), or None if never dismissed."""
+    return safe_divide(runs, dismissals, scale=1.0, decimals=2)
