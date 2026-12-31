@@ -24,7 +24,15 @@ from src.generate_charts import generate_all_charts
 from src.sql_verification import run_sql_checks
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run IPL Project #21 pipeline")
+    parser.add_argument("--skip-charts", action="store_true", help="Skip PNG chart generation")
+    parser.add_argument("--skip-tests", action="store_true", help="Skip pytest run")
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
     print("1/4 Running Python ETL & CSV export...")
     summary = run_pipeline()
     for k, v in summary.items():
