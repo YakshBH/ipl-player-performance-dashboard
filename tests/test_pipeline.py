@@ -183,3 +183,65 @@ def test_five_players_match_official_stats():
     bowl_career = pd.read_csv(powerbi_dir / "fact_bowling_career.csv")
     verification = verify_five_players(bat_career, bowl_career)
     assert (verification["status"] == "PASS").all(), verification.to_string()
+
+def test_super_overs_excluded_from_career_totals():
+    """Super Over deliveries (inning > 2 or is_super_over=True) must not inflate career runs."""
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 99,
+                    "season": "2020/21",
+                    "city": "Dubai",
+                    "date": "2020-10-18",
+                    "match_type": "League",
+                    "player_of_match": "P1",
+                    "venue": "Dubai",
+                    "team1": "Mumbai Indians",
+                    "team2": "Kings XI Punjab",
+                    "toss_winner": "Mumbai Indians",
+                    "toss_decision": "bat",
+                    "winner": "Kings XI Punjab",
+                    "result": "tie",
+                    "result_margin": 0,
+                    "target_runs": 177,
+                    "target_overs": 20,
+                    "super_over": "Y",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 99,
+                    "inning": 3,
+                    "batting_team": "Kings XI Punjab",
+                    "bowling_team": "Mumbai Indians",
+                    "over": 0,
+                    "ball": 1,
+                    "batter": "KL Rahul",
+                    "bowler": "JJ Bumrah",
+                    "non_striker": "MA Agarwal",
+                    "batsman_runs": 6,
+                    "extra_runs": 0,
+                    "total_runs": 6,
+                    "wide_runs": 0,
+                    "noball_runs": 0,
+                    "bye_runs": 0,
+                    "legbye_runs": 0,
+                    "penalty_runs": 0,
+                    "extras_type": "",
+                    "is_wicket": 0,
+                    "player_dismissed": None,
+                    "dismissal_kind": None,
+                    "fielder": None,
+                    "is_super_over": True,
+                }
+            ]
+        ),
+        matches,
+    )
+    assert len(deliveries) == 0
