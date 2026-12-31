@@ -159,3 +159,7 @@ CREATE INDEX idx_ps_season ON fact_player_season_stats (season_year);
 CREATE INDEX idx_ps_team ON fact_player_season_stats (team_id);
 CREATE INDEX idx_pm_season ON fact_player_match_stats (season_year);
 CREATE INDEX idx_pm_player ON fact_player_match_stats (player_id);
+
+-- Data Integrity Check Constraints
+ALTER TABLE fact_batting_career ADD CONSTRAINT chk_bat_nonneg CHECK (runs >= 0 AND balls_faced >= 0 AND dismissals >= 0);
+ALTER TABLE fact_bowling_career ADD CONSTRAINT chk_bowl_nonneg CHECK (wickets >= 0 AND legal_balls >= 0 AND bowling_runs_conceded >= 0);
