@@ -34,3 +34,10 @@ from src.metrics import compute_bowling_average
 def test_bowling_average_normal_and_zero_wickets():
     assert compute_bowling_average(5417, 233) == 23.25
     assert compute_bowling_average(30, 0) is None
+
+from src.metrics import compute_bowling_strike_rate
+
+
+def test_bowling_strike_rate_normal_and_zero_wickets():
+    assert compute_bowling_strike_rate(4037, 233) == 17.33
+    assert compute_bowling_strike_rate(24, 0) is None
