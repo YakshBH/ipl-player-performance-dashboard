@@ -72,3 +72,9 @@ erDiagram
         int runs_conceded
     }
 ```
+
+## Relationship Cardinality Notes
+- `DIM_PLAYER (1) -> (*) FACT_PLAYER_SEASON_STATS`: enables slicing season performance by player role or name.
+- `DIM_PLAYER (1) -> (*) FACT_PLAYER_MATCH_STATS`: powers dynamic date, opponent, and venue drill-downs.
+- `DIM_SEASON (1) -> (*) DIM_MATCH` and `DIM_SEASON (1) -> (*) FACT_PLAYER_SEASON_STATS`: keeps season-level filtering consistent across all visuals.
+- `DIM_TEAM (1) -> (*) FACT_PLAYER_SEASON_STATS`: groups historical franchise iterations under unified team keys.
