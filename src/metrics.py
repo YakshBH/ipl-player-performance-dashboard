@@ -15,3 +15,7 @@ def safe_divide(numerator: float, denominator: float, scale: float = 1.0, decima
 def compute_batting_average(runs: int | float, dismissals: int | float) -> float | None:
     """Return batting average (runs / dismissals), or None if never dismissed."""
     return safe_divide(runs, dismissals, scale=1.0, decimals=2)
+
+def compute_strike_rate(runs: int | float, balls_faced: int | float) -> float | None:
+    """Return batting strike rate ((runs * 100) / balls_faced), or None if zero balls."""
+    return safe_divide(runs, balls_faced, scale=100.0, decimals=2)
