@@ -37,3 +37,19 @@ def validate_rank_ordering(fact_batting: pd.DataFrame, fact_bowling: pd.DataFram
     bat_ok = bool((fact_batting["runs_dense_rank"] <= fact_batting["runs_rank"]).all())
     bowl_ok = bool((fact_bowling["wickets_dense_rank"] <= fact_bowling["wickets_rank"]).all())
     return bat_ok and bowl_ok
+
+def run_all_validations(
+    dim_match: pd.DataFrame,
+    dim_season: pd.DataFrame,
+    fact_batting: pd.DataFrame,
+    fact_bowling: pd.DataFrame,
+) -> dict[str, bool]:
+    """Run all dataset validation assertions and return a status mapping."""
+    return {
+        "unique_matches": validate_no_duplicate_matches(dim_match),
+        "non_negative_metrics": validate_non_negative_metrics(fact_batting, fact_bowling),
+        "season_range": validate_season_range(dim_season),
+        "not_out_consistency": validate_not_out_consistency(fact_batting),
+        "overs_notation": validate_overs_notation(fact_bowling),
+        "rank_ordering": validate_rank_ordering(fact_batting, fact_bowling),
+    }
