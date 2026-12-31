@@ -20,3 +20,10 @@ from src.metrics import compute_boundary_percentage
 def test_boundary_percentage_calculation():
     assert compute_boundary_percentage(10, 5, 100) == 70.0
     assert compute_boundary_percentage(0, 0, 0) is None
+
+from src.metrics import compute_economy_rate
+
+
+def test_economy_rate_normal_and_zero_balls():
+    assert compute_economy_rate(4441, 3631) == 7.34
+    assert compute_economy_rate(10, 0) is None
