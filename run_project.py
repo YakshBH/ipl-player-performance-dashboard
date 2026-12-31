@@ -14,7 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from src.etl_pipeline import run_pipeline
+import pandas as pd
+from src.etl_pipeline import POWERBI_DIR, run_pipeline
+from src.validators import run_all_validations
 from src.generate_charts import generate_all_charts
 from src.sql_verification import run_sql_checks
 
@@ -24,6 +26,15 @@ def main() -> int:
     summary = run_pipeline()
     for k, v in summary.items():
         print(f"    {k}: {v}")
+
+    val_status = run_all_validations(
+        pd.read_csv(POWERBI_DIR / "dim_match.csv"),
+        pd.read_csv(POWERBI_DIR / "dim_season.csv"),
+        pd.read_csv(POWERBI_DIR / "fact_batting_career.csv"),
+        pd.read_csv(POWERBI_DIR / "fact_bowling_career.csv"),
+    )
+    assert all(val_status.values()), f"Validation failed: {val_status}"
+    print("    validations:", val_status)
 
     print("\n2/4 Running SQL verification queries (RANK, DENSE_RANK, NULLIF, 5-player check)...")
     sql_results = run_sql_checks()
