@@ -8,3 +8,10 @@
 | `full_name` | str | Display full name |
 | `primary_role` | str | Derived role (`Batter`, `Bowler`, or `All-Rounder`) |
 | `image_url` | str | Optional player headshot URL |
+
+## 2. `dim_season.csv` (19 rows)
+| Column | Type | Description |
+|---|---|---|
+| `season_id` | int | Surrogate season key |
+| `season_year` | int | Calendar IPL year (`2008`–`2026`) |
+| `season_label` | str | Official season label (e.g., `2007/08`, `2020/21`) |
