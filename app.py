@@ -624,6 +624,7 @@ def main() -> None:
                 {"Table": "dim_season", "Rows": len(data["dim_season"])},
                 {"Table": "dim_team", "Rows": len(data["dim_team"])},
                 {"Table": "dim_match", "Rows": len(data["dim_match"])},
+                {"Table": "dim_venue", "Rows": len(pd.read_csv(POWERBI_DIR / "dim_venue.csv")) if (POWERBI_DIR / "dim_venue.csv").exists() else 0},
                 {"Table": "fact_batting_career", "Rows": len(data["bat_career"])},
                 {"Table": "fact_bowling_career", "Rows": len(data["bowl_career"])},
                 {"Table": "fact_player_season_stats", "Rows": len(data["player_season"])},
