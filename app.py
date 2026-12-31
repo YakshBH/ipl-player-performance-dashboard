@@ -337,6 +337,12 @@ def main() -> None:
             )
             st.plotly_chart(fig_bw_sc, use_container_width=True)
 
+        role_counts = data["dim_player"]["primary_role"].value_counts().reset_index()
+        role_counts.columns = ["primary_role", "players"]
+        fig_roles = px.bar(role_counts, x="primary_role", y="players", color="primary_role", text="players", title="Squad Composition by Primary Role")
+        fig_roles.update_layout(showlegend=False, height=320)
+        st.plotly_chart(fig_roles, use_container_width=True)
+
     # ------------------------------------------------------------------
     # PAGE 2: Top Performers by Season
     # ------------------------------------------------------------------
