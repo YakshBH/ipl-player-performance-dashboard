@@ -14,7 +14,9 @@ IPL-Simple-Project-21/
 │   ├── raw/                        # Raw IPL matches.csv, deliveries.csv, player_metadata.csv
 │   └── powerbi/                    # Cleaned star-schema CSVs (also used by Streamlit & Oracle)
 ├── src/
+│   ├── config.py
 │   ├── constants.py
+│   ├── exporter.py
 │   ├── metrics.py
 │   ├── validators.py
 │   ├── etl_pipeline.py             # Python cleaning, aggregation, edge-case handling & verification
@@ -88,3 +90,6 @@ IPL-Simple-Project-21/
 - [Star Schema Diagram](docs/star_schema.md)
 - [Data Quality Report](reports/data_quality_report.md)
 - [Insights Summary](reports/insights_summary.md)
+
+- [Deployment Guide](docs/deployment_guide.md)
+- [Testing Guide](docs/testing_guide.md)
