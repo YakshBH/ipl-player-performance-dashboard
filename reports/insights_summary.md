@@ -22,3 +22,7 @@
 
 6. **Long-Term Franchise Stability**:
    - Normalizing renamed franchises (`Royal Challengers Bangalore` -> `Royal Challengers Bengaluru`, `Delhi Daredevils` -> `Delhi Capitals`, `Kings XI Punjab` -> `Punjab Kings`) prevents artificial splits in 19-season trend visuals.
+
+7. **Toss Decision & Match Award Leaders (2008–2026)**:
+   - Captains overwhelmingly preferred **fielding first** (`825` matches, `66.37%`) over batting first (`418` matches, `33.63%`), with toss winners winning `634` of `1,243` matches (`51.01%`).
+   - **AB de Villiers** leads all-time Player of the Match awards with `25`, ahead of **CH Gayle** (`22`), **V Kohli** (`22`), **RG Sharma** (`21`), and **MS Dhoni** (`18`).
