@@ -218,6 +218,13 @@ def main() -> None:
         default_idx = available_players.index("V Kohli") if "V Kohli" in available_players else 0
         selected_player = st.selectbox("Select Player for Player Card", available_players, index=default_idx)
         render_player_card(selected_player, data, bat_filtered, bowl_filtered)
+        with st.expander(f"View Top Match Performances for {selected_player}"):
+            p_matches = pm_filtered[pm_filtered["player_name"] == selected_player].sort_values(["runs", "wickets"], ascending=[False, False]).head(15)
+            st.dataframe(
+                p_matches[["match_date", "season_year", "team", "opponent", "runs", "balls_faced", "fours", "sixes", "wickets", "runs_conceded"]],
+                use_container_width=True,
+                hide_index=True,
+            )
 
         st.divider()
         col_bat, col_bowl = st.columns(2)
