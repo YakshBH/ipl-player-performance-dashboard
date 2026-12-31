@@ -23,3 +23,13 @@
 | `team_name` | str | Normalized IPL franchise name |
 | `short_code` | str | 2-4 letter franchise abbreviation |
 | `is_active` | bool | Whether franchise is active in IPL 2026 |
+
+## 4. `dim_match.csv` (1,243 rows)
+| Column | Type | Description |
+|---|---|---|
+| `match_id` | int | Unique match identifier |
+| `season_year` | int | Foreign key to `dim_season` |
+| `match_date` | date | Match date (`YYYY-MM-DD`) |
+| `venue` / `city` | str | Stadium and host city |
+| `team1` / `team2` | str | Normalized participating franchises |
+| `winner` / `player_of_match` | str | Match winner and award recipient |
