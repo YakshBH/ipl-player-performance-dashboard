@@ -157,3 +157,12 @@ FROM fact_batting_career b
 JOIN fact_bowling_career w ON b.player_id = w.player_id
 WHERE b.runs >= 1000 AND w.wickets >= 50
 ORDER BY b.runs DESC;
+
+-- 14. Most Player of the Match Awards Across IPL History
+SELECT player_of_match AS player_name, COUNT(*) AS awards,
+       RANK() OVER (ORDER BY COUNT(*) DESC) AS award_rank
+FROM dim_match
+WHERE player_of_match IS NOT NULL
+GROUP BY player_of_match
+ORDER BY awards DESC
+FETCH FIRST 15 ROWS ONLY;
