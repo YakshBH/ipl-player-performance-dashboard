@@ -75,3 +75,13 @@ SELECT season_year, team AS team_name,
        SUM(wickets) AS total_wickets
 FROM fact_player_match_stats
 GROUP BY season_year, team;
+
+CREATE OR REPLACE VIEW vw_venue_scoring_summary AS
+SELECT m.venue, m.city,
+       COUNT(DISTINCT m.match_id) AS matches_hosted,
+       SUM(pm.runs) AS total_runs,
+       SUM(pm.sixes) AS total_sixes,
+       ROUND(SUM(pm.runs) / NULLIF(COUNT(DISTINCT m.match_id), 0), 2) AS avg_runs_per_match
+FROM dim_match m
+JOIN fact_player_match_stats pm ON m.match_id = pm.match_id
+GROUP BY m.venue, m.city;
