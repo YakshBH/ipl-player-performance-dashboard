@@ -578,6 +578,12 @@ def main() -> None:
     else:
         st.subheader("Five-Player Verification Against Official IPL Stats")
         st.dataframe(data["verification"], use_container_width=True, hide_index=True)
+        st.download_button(
+            "Download 5-Player Verification CSV",
+            data=data["verification"].to_csv(index=False),
+            file_name="five_player_verification.csv",
+            mime="text/csv",
+        )
 
         st.divider()
         st.subheader("Key Edge Cases & SQL/Python Test Verification")
