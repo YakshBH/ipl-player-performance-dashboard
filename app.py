@@ -482,6 +482,17 @@ def main() -> None:
             )
             st.plotly_chart(fig_h2h, use_container_width=True)
 
+        fig_w_h2h = px.line(
+            ps_comp,
+            x="season_year",
+            y="wickets",
+            color="player_name",
+            markers=True,
+            title="Season-by-Season Wickets Comparison",
+            labels={"season_year": "Season", "wickets": "Wickets", "player_name": "Player"},
+        )
+        st.plotly_chart(fig_w_h2h, use_container_width=True)
+
     # ------------------------------------------------------------------
     # PAGE 4: Data Quality & 5-Player Verification
     # ------------------------------------------------------------------
