@@ -180,6 +180,9 @@ def main() -> None:
     selected_team = st.sidebar.selectbox("Team", teams_list)
     roles_list = ["All Roles"] + sorted(data["dim_player"]["primary_role"].unique())
     selected_role = st.sidebar.selectbox("Primary Role", roles_list)
+    st.sidebar.divider()
+    st.sidebar.caption("Data: IPL 2008–2026 (1,243 matches)")
+    st.sidebar.markdown("[GitHub Repository](https://github.com/YakshBH/ipl-player-performance-dashboard)")
 
     # Filter match-level fact table dynamically
     pm = data["player_match"]
