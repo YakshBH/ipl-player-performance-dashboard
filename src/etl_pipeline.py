@@ -14,10 +14,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / "data" / "raw"
-POWERBI_DIR = BASE_DIR / "data" / "powerbi"
-REPORTS_DIR = BASE_DIR / "reports"
+from src.config import BASE_DIR, POWERBI_DIR, RAW_DIR, REPORTS_DIR
 
 from src.constants import (
     NON_BOWLER_DISMISSALS,
