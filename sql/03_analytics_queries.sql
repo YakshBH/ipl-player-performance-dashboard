@@ -149,3 +149,11 @@ SELECT season_year, player_name, team_name, runs, batting_average, strike_rate, 
 FROM fact_player_season_stats
 WHERE player_name IN ('V Kohli', 'RG Sharma')
 ORDER BY season_year DESC, runs DESC;
+
+-- 13. Elite IPL All-Rounders (1,000+ Career Runs AND 50+ Career Wickets)
+SELECT b.player_name, b.runs, b.batting_average, b.strike_rate,
+       w.wickets, w.economy_rate, w.bowling_average
+FROM fact_batting_career b
+JOIN fact_bowling_career w ON b.player_id = w.player_id
+WHERE b.runs >= 1000 AND w.wickets >= 50
+ORDER BY b.runs DESC;
