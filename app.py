@@ -277,6 +277,12 @@ def main() -> None:
                     use_container_width=True,
                     hide_index=True,
                 )
+                st.download_button(
+                    "Download Bowling Leaderboard CSV",
+                    data=bowl_filtered.to_csv(index=False),
+                    file_name="ipl_bowling_leaderboard.csv",
+                    mime="text/csv",
+                )
 
     # ------------------------------------------------------------------
     # PAGE 2: Top Performers by Season
