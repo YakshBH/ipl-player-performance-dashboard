@@ -78,3 +78,10 @@ IPL-Simple-Project-21/
 | MS Dhoni | 5,439 | 38.30 | 137.45 | 0 | N/A |
 | YS Chahal | 37 | 5.29 | 43.02 | 233 | 8.05 |
 | JJ Bumrah | 75 | 9.38 | 87.21 | 187 | 7.34 |
+
+## Documentation & Reports
+- [Data Dictionary](docs/data_dictionary.md)
+- [Problem Statement & KPIs](docs/problem_statement_and_kpis.md)
+- [Star Schema Diagram](docs/star_schema.md)
+- [Data Quality Report](reports/data_quality_report.md)
+- [Insights Summary](reports/insights_summary.md)
