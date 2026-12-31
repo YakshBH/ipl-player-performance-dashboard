@@ -275,6 +275,8 @@ def main() -> None:
 
         with col_bowl:
             st.subheader("Top 10 Wicket Takers")
+            min_bowl_inn = st.slider("Min Bowling Innings", min_value=1, max_value=100, value=1, step=5, key="min_bowl_inn")
+            bowl_filtered = bowl_filtered[bowl_filtered["innings"] >= min_bowl_inn]
             if not bowl_filtered.empty:
                 top_w = bowl_filtered.head(10).sort_values("wickets", ascending=True)
                 fig_w = px.bar(
