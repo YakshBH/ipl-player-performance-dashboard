@@ -13,3 +13,10 @@ from src.metrics import compute_strike_rate
 def test_strike_rate_normal_and_zero_balls():
     assert compute_strike_rate(9336, 6926) == 134.80
     assert compute_strike_rate(0, 0) is None
+
+from src.metrics import compute_boundary_percentage
+
+
+def test_boundary_percentage_calculation():
+    assert compute_boundary_percentage(10, 5, 100) == 70.0
+    assert compute_boundary_percentage(0, 0, 0) is None
