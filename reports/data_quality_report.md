@@ -47,3 +47,7 @@ Every run of `python run_project.py` enforces 6 automated invariants via `src/va
 
 ## 6. SQL vs. Python Reconciliation
 Running `src/sql_verification.py` against an in-memory relational load of `data/powerbi/*.csv` confirms 100% parity between SQL `GROUP BY` / `RANK()` / `NULLIF` queries and Python ETL aggregations.
+
+## 7. Machine-Readable Quality Summary & Venue Dimension
+- `reports/data_quality_summary.json` records pipeline counts, validator booleans, and edge-case totals on every run.
+- `data/powerbi/dim_venue.csv` summarizes matches hosted per stadium/city.
