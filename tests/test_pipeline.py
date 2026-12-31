@@ -565,3 +565,8 @@ def test_noball_counts_as_ball_faced_while_wide_does_not():
     assert int(bat.iloc[0]["balls_faced"]) == 1
     assert int(bowl.iloc[0]["legal_balls"]) == 0
     assert int(bowl.iloc[0]["bowling_runs_conceded"]) == 8
+
+def test_career_boundary_runs_formula_invariant():
+    """Boundary runs must equal 4*fours + 6*sixes for every career batter."""
+    bat = pd.read_csv(BASE_DIR / "data" / "powerbi" / "fact_batting_career.csv")
+    assert (bat["boundary_runs"] == bat["fours"] * 4 + bat["sixes"] * 6).all()
