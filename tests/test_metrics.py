@@ -41,3 +41,11 @@ from src.metrics import compute_bowling_strike_rate
 def test_bowling_strike_rate_normal_and_zero_wickets():
     assert compute_bowling_strike_rate(4037, 233) == 17.33
     assert compute_bowling_strike_rate(24, 0) is None
+
+from src.metrics import format_overs
+
+
+def test_format_overs_cricket_notation():
+    assert format_overs(0) == "0.0"
+    assert format_overs(20) == "3.2"
+    assert format_overs(4037) == "672.5"
