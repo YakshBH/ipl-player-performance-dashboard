@@ -32,3 +32,7 @@ def compute_economy_rate(runs_conceded: int | float, legal_balls: int | float) -
 def compute_bowling_average(runs_conceded: int | float, wickets: int | float) -> float | None:
     """Return bowling average (runs_conceded / wickets), or None when wickets is zero."""
     return safe_divide(runs_conceded, wickets, scale=1.0, decimals=2)
+
+def compute_bowling_strike_rate(legal_balls: int | float, wickets: int | float) -> float | None:
+    """Return balls bowled per wicket (legal_balls / wickets)."""
+    return safe_divide(legal_balls, wickets, scale=1.0, decimals=2)
