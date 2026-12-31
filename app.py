@@ -284,6 +284,22 @@ def main() -> None:
                     mime="text/csv",
                 )
 
+        st.divider()
+        st.subheader("Consistency vs. Scoring Speed (Batting Avg vs. Strike Rate)")
+        min_runs = st.slider("Minimum Runs Filter (Scatter)", min_value=100, max_value=3000, value=1000, step=100)
+        scatter_bat = bat_filtered[bat_filtered["runs"] >= min_runs].dropna(subset=["batting_average", "strike_rate"])
+        if not scatter_bat.empty:
+            fig_sc = px.scatter(
+                scatter_bat,
+                x="batting_average",
+                y="strike_rate",
+                size="runs",
+                hover_name="player_name",
+                hover_data=["innings", "runs", "fours", "sixes"],
+                labels={"batting_average": "Batting Average", "strike_rate": "Strike Rate"},
+            )
+            st.plotly_chart(fig_sc, use_container_width=True)
+
     # ------------------------------------------------------------------
     # PAGE 2: Top Performers by Season
     # ------------------------------------------------------------------
