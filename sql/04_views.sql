@@ -101,3 +101,12 @@ FROM dim_player p
 JOIN fact_batting_career b ON p.player_id = b.player_id
 JOIN fact_bowling_career w ON p.player_id = w.player_id
 WHERE b.runs >= 1000 AND w.wickets >= 50;
+
+CREATE OR REPLACE VIEW vw_player_award_leaders AS
+SELECT player_of_match AS player_name,
+       COUNT(*) AS player_of_match_awards,
+       MIN(season_year) AS first_award_season,
+       MAX(season_year) AS latest_award_season
+FROM dim_match
+WHERE player_of_match IS NOT NULL
+GROUP BY player_of_match;
