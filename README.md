@@ -1,5 +1,8 @@
 # IPL Player Performance Dashboard (Project #21)
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ipl-player-performance-dashboard.streamlit.app/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+
 A simple, end-to-end **Python + Oracle SQL + Streamlit** analytics project covering IPL match and ball-by-ball data from **2008 to 2026** (1,243 matches, 295,557 regular-innings deliveries, 806 players).
 
 ## Project Structure
