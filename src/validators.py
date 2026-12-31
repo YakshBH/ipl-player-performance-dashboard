@@ -18,3 +18,8 @@ def validate_season_range(dim_season: pd.DataFrame, min_year: int = 2008, max_ye
     """Verify season_year values lie within expected IPL history."""
     years = dim_season["season_year"]
     return bool((years >= min_year).all() and (years <= max_year).all())
+
+def validate_not_out_consistency(fact_batting: pd.DataFrame) -> bool:
+    """Verify not_outs + dismissals equals batting_innings for every batter."""
+    lhs = fact_batting["not_outs"] + fact_batting["dismissals"]
+    return bool((lhs == fact_batting["batting_innings"]).all())
