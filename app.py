@@ -300,6 +300,21 @@ def main() -> None:
             )
             st.plotly_chart(fig_sc, use_container_width=True)
 
+        st.subheader("Bowling Efficiency (Economy Rate vs. Bowling Strike Rate)")
+        min_wkts = st.slider("Minimum Wickets Filter (Scatter)", min_value=10, max_value=150, value=50, step=10)
+        scatter_bowl = bowl_filtered[bowl_filtered["wickets"] >= min_wkts].dropna(subset=["economy_rate", "bowling_strike_rate"])
+        if not scatter_bowl.empty:
+            fig_bw_sc = px.scatter(
+                scatter_bowl,
+                x="economy_rate",
+                y="bowling_strike_rate",
+                size="wickets",
+                hover_name="player_name",
+                hover_data=["innings", "wickets", "bowling_average"],
+                labels={"economy_rate": "Economy Rate", "bowling_strike_rate": "Bowling Strike Rate"},
+            )
+            st.plotly_chart(fig_bw_sc, use_container_width=True)
+
     # ------------------------------------------------------------------
     # PAGE 2: Top Performers by Season
     # ------------------------------------------------------------------
