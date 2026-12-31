@@ -554,6 +554,22 @@ def main() -> None:
                 hide_index=True,
             )
 
+        st.divider()
+        st.subheader("Star-Schema Table Row Counts")
+        schema_rows = pd.DataFrame(
+            [
+                {"Table": "dim_player", "Rows": len(data["dim_player"])},
+                {"Table": "dim_season", "Rows": len(data["dim_season"])},
+                {"Table": "dim_team", "Rows": len(data["dim_team"])},
+                {"Table": "dim_match", "Rows": len(data["dim_match"])},
+                {"Table": "fact_batting_career", "Rows": len(data["bat_career"])},
+                {"Table": "fact_bowling_career", "Rows": len(data["bowl_career"])},
+                {"Table": "fact_player_season_stats", "Rows": len(data["player_season"])},
+                {"Table": "fact_player_match_stats", "Rows": len(data["player_match"])},
+            ]
+        )
+        st.dataframe(schema_rows, use_container_width=True, hide_index=True)
+
 
 if __name__ == "__main__":
     main()
