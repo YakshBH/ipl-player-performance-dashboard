@@ -54,3 +54,6 @@
 
 ## 7. `fact_player_season_stats.csv` (3,340 rows)
 - Grain: one row per `(season_year, player_id)` combining batting stats, bowling stats, primary team (`team_name`, `team_id`), and `season_runs_rank` / `season_wickets_rank`.
+
+## 8. `fact_player_match_stats.csv` (26,719 rows)
+- Grain: one row per `(match_id, player_id)` storing additive match-level batting & bowling counters for DAX/Streamlit dynamic slicing.
