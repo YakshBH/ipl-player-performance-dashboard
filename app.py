@@ -246,6 +246,12 @@ def main() -> None:
                     use_container_width=True,
                     hide_index=True,
                 )
+                st.download_button(
+                    "Download Batting Leaderboard CSV",
+                    data=bat_filtered.to_csv(index=False),
+                    file_name="ipl_batting_leaderboard.csv",
+                    mime="text/csv",
+                )
 
         with col_bowl:
             st.subheader("Top 10 Wicket Takers")
