@@ -12,3 +12,6 @@ streamlit run app.py
 - Branch: `main`
 - Main file path: `app.py`
 - Live URL: https://ipl-player-performance-dashboard.streamlit.app/
+
+## 3. Continuous Integration
+Every push or pull request targeting `main` runs `.github/workflows/ci.yml` to verify all pytest cases and SQL parity checks.
