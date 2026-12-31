@@ -445,3 +445,69 @@ def test_byes_and_legbyes_excluded_from_bowler_runs_conceded():
     bowl = summarize_bowling(compute_bowling_innings(deliveries), ['player_name'])
     assert int(bowl["bowling_runs_conceded"].iloc[0]) == 0
     assert int(bowl["dot_balls"].iloc[0]) == 1
+
+def test_non_striker_run_out_without_facing_ball():
+    """A non-striker run out without facing a ball counts as an innings and dismissal."""
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 103,
+                    "season": "2024",
+                    "city": "Jaipur",
+                    "date": "2024-04-16",
+                    "match_type": "League",
+                    "player_of_match": "P1",
+                    "venue": "SMS",
+                    "team1": "Rajasthan Royals",
+                    "team2": "Punjab Kings",
+                    "toss_winner": "Rajasthan Royals",
+                    "toss_decision": "bat",
+                    "winner": "Rajasthan Royals",
+                    "result": "runs",
+                    "result_margin": 5,
+                    "target_runs": 170,
+                    "target_overs": 20,
+                    "super_over": "N",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 103,
+                    "inning": 1,
+                    "batting_team": "Rajasthan Royals",
+                    "bowling_team": "Punjab Kings",
+                    "over": 19,
+                    "ball": 6,
+                    "batter": "SV Samson",
+                    "bowler": "Arshdeep Singh",
+                    "non_striker": "R Parag",
+                    "batsman_runs": 1,
+                    "extra_runs": 0,
+                    "total_runs": 1,
+                    "wide_runs": 0,
+                    "noball_runs": 0,
+                    "bye_runs": 0,
+                    "legbye_runs": 0,
+                    "penalty_runs": 0,
+                    "extras_type": "",
+                    "is_wicket": 1,
+                    "player_dismissed": "R Parag",
+                    "dismissal_kind": "run out",
+                    "fielder": "JM Sharma",
+                    "is_super_over": False,
+                }
+            ]
+        ),
+        matches,
+    )
+    bat = summarize_batting(compute_batting_innings(deliveries), ['player_name']).set_index('player_name')
+    assert int(bat.loc["R Parag", "batting_innings"]) == 1
+    assert int(bat.loc["R Parag", "dismissals"]) == 1
+    assert int(bat.loc["R Parag", "balls_faced"]) == 0
+    assert pd.isna(bat.loc["R Parag", "strike_rate"])
