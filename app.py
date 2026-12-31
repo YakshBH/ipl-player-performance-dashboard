@@ -433,6 +433,16 @@ def main() -> None:
         fig_ptrend.update_traces(textposition="top center")
         st.plotly_chart(fig_ptrend, use_container_width=True)
 
+        season_boundaries = all_ps.groupby("season_year", as_index=False)[["fours", "sixes"]].sum()
+        fig_sbnd = px.bar(
+            season_boundaries,
+            x="season_year",
+            y=["fours", "sixes"],
+            barmode="group",
+            title="Season-by-Season Total Fours & Sixes (2008–2026)",
+        )
+        st.plotly_chart(fig_sbnd, use_container_width=True)
+
         with st.expander("Top Venues by Matches & Runs"):
             m_join = data["player_match"].merge(data["dim_match"][["match_id", "venue", "city"]], on="match_id", how="left")
             venue_tbl = (
