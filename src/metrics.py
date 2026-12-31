@@ -36,3 +36,8 @@ def compute_bowling_average(runs_conceded: int | float, wickets: int | float) ->
 def compute_bowling_strike_rate(legal_balls: int | float, wickets: int | float) -> float | None:
     """Return balls bowled per wicket (legal_balls / wickets)."""
     return safe_divide(legal_balls, wickets, scale=1.0, decimals=2)
+
+def format_overs(legal_balls: int) -> str:
+    """Convert legal ball count into standard cricket overs notation (e.g., 20 -> '3.2')."""
+    balls = int(legal_balls)
+    return f"{balls // 6}.{balls % 6}"
