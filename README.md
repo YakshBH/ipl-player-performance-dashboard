@@ -50,3 +50,7 @@ IPL-Simple-Project-21/
    ```
 3. **Run Oracle SQL Scripts** (optional database layer):
    Execute [sql/01_ddl.sql](sql/01_ddl.sql), load the CSVs using [sql/02_load_guide.md](sql/02_load_guide.md), then run [sql/04_views.sql](sql/04_views.sql) and [sql/03_analytics_queries.sql](sql/03_analytics_queries.sql).
+
+## Live Links
+- **Interactive Streamlit Dashboard:** https://ipl-player-performance-dashboard.streamlit.app/
+- **GitHub Repository:** https://github.com/YakshBH/ipl-player-performance-dashboard
