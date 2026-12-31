@@ -152,3 +152,10 @@ CREATE TABLE fact_player_match_stats (
     CONSTRAINT fk_pm_player FOREIGN KEY (player_id) REFERENCES dim_player(player_id),
     CONSTRAINT fk_pm_team FOREIGN KEY (team_id) REFERENCES dim_team(team_id)
 );
+
+-- Performance Indexes for Star-Schema Filtering
+CREATE INDEX idx_match_season ON dim_match (season_year);
+CREATE INDEX idx_ps_season ON fact_player_season_stats (season_year);
+CREATE INDEX idx_ps_team ON fact_player_season_stats (team_id);
+CREATE INDEX idx_pm_season ON fact_player_match_stats (season_year);
+CREATE INDEX idx_pm_player ON fact_player_match_stats (player_id);
