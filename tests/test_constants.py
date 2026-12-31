@@ -15,3 +15,10 @@ def test_team_short_codes_unique_and_non_empty():
     for team, (code, active) in TEAM_SHORT_CODES.items():
         assert team and code
         assert isinstance(active, bool)
+
+from src.constants import NON_BOWLER_DISMISSALS
+
+
+def test_non_bowler_dismissals_excludes_run_out_and_retired_hurt():
+    assert "run out" in NON_BOWLER_DISMISSALS
+    assert "retired hurt" in NON_BOWLER_DISMISSALS
