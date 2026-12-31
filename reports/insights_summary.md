@@ -15,3 +15,7 @@
 4. **Recent Season Benchmarks (2022–2026)**:
    - **Top Season Run-Scorers**: JC Buttler (`863` in 2022), Shubman Gill (`890` in 2023), V Kohli (`741` in 2024), B Sai Sudharsan (`759` in 2025), and V Suryavanshi (`776` in 2026 at a `237.31` strike rate).
    - **Top Season Wicket-Takers**: YS Chahal (`27` in 2022), Mohammed Shami (`28` in 2023), HV Patel (`24` in 2024), M Prasidh Krishna (`25` in 2025), and K Rabada (`29` in 2026).
+
+5. **All-Rounder Value & Boundary Dominance**:
+   - **Sunil Narine** combines **207 wickets** at the lowest economy rate (`6.79`) among 200+ wicket bowlers with explosive batting.
+   - **Chris Gayle** leads high-volume batters in boundary dependency (`75.77%` of his `4,965` runs came via `405` fours and `357` sixes).
