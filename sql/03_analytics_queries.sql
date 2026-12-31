@@ -127,3 +127,10 @@ FROM fact_bowling_career
 WHERE legal_balls >= 500
 ORDER BY economy_rate ASC
 FETCH FIRST 10 ROWS ONLY;
+
+-- 10. Franchise-Level Aggregate Runs, Sixes, and Wickets
+SELECT team, COUNT(DISTINCT match_id) AS matches_played,
+       SUM(runs) AS total_runs, SUM(sixes) AS total_sixes, SUM(wickets) AS total_wickets
+FROM fact_player_match_stats
+GROUP BY team
+ORDER BY total_runs DESC;
