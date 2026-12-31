@@ -19,3 +19,8 @@ def compute_batting_average(runs: int | float, dismissals: int | float) -> float
 def compute_strike_rate(runs: int | float, balls_faced: int | float) -> float | None:
     """Return batting strike rate ((runs * 100) / balls_faced), or None if zero balls."""
     return safe_divide(runs, balls_faced, scale=100.0, decimals=2)
+
+def compute_boundary_percentage(fours: int, sixes: int, total_runs: int) -> float | None:
+    """Return percentage of total runs scored via 4s and 6s."""
+    boundary_runs = int(fours) * 4 + int(sixes) * 6
+    return safe_divide(boundary_runs, total_runs, scale=100.0, decimals=2)
