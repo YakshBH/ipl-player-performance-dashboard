@@ -16,3 +16,10 @@ def test_sql_bowler_rank_ties_handled():
     assert len(tied) == 2
     assert set(tied["wickets_rank"]) == {5}
     assert set(tied["wickets_dense_rank"]) == {5}
+
+def test_sql_five_players_verification_parity():
+    res = run_sql_checks()
+    fp = res["five_players"].set_index("player_name")
+    assert int(fp.loc["MS Dhoni", "career_runs"]) == 5439
+    assert int(fp.loc["YS Chahal", "career_wickets"]) == 233
+    assert int(fp.loc["JJ Bumrah", "career_wickets"]) == 187
