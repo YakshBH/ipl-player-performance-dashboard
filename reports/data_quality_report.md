@@ -44,3 +44,6 @@ Every run of `python run_project.py` enforces 6 automated invariants via `src/va
 4. `not_out_consistency`: `not_outs + dismissals == batting_innings` for every batter.
 5. `overs_notation`: Cricket overs strings match exact legal ball counts.
 6. `rank_ordering`: `DENSE_RANK <= RANK` across all tied leaderboards.
+
+## 6. SQL vs. Python Reconciliation
+Running `src/sql_verification.py` against an in-memory relational load of `data/powerbi/*.csv` confirms 100% parity between SQL `GROUP BY` / `RANK()` / `NULLIF` queries and Python ETL aggregations.
