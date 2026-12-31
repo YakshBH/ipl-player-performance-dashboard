@@ -522,3 +522,46 @@ def test_best_bowling_figures_tiebreaker_prefers_fewer_runs():
     )
     out = summarize_bowling(df, ["player_name"])
     assert out.iloc[0]["best_bowling_figures"] == "3/14"
+
+def test_noball_counts_as_ball_faced_while_wide_does_not():
+    """Cricket rules: no-balls count as balls faced for batters; wides do not."""
+    matches = clean_matches(
+        pd.DataFrame(
+            [
+                {
+                    "match_id": 104,
+                    "season": "2024",
+                    "city": "Delhi",
+                    "date": "2024-04-20",
+                    "match_type": "League",
+                    "player_of_match": "P1",
+                    "venue": "Kotla",
+                    "team1": "Delhi Capitals",
+                    "team2": "Sunrisers Hyderabad",
+                    "toss_winner": "Delhi Capitals",
+                    "toss_decision": "bat",
+                    "winner": "Sunrisers Hyderabad",
+                    "result": "runs",
+                    "result_margin": 10,
+                    "target_runs": 200,
+                    "target_overs": 20,
+                    "super_over": "N",
+                    "method": "",
+                }
+            ]
+        )
+    )
+    deliveries = clean_deliveries(
+        pd.DataFrame(
+            [
+                {"match_id": 104, "inning": 1, "batting_team": "Delhi Capitals", "bowling_team": "Sunrisers Hyderabad", "over": 0, "ball": 1, "batter": "J Fraser-McGurk", "bowler": "B Kumar", "non_striker": "DA Warner", "batsman_runs": 0, "extra_runs": 1, "total_runs": 1, "wide_runs": 1, "noball_runs": 0, "bye_runs": 0, "legbye_runs": 0, "penalty_runs": 0, "extras_type": "wides", "is_wicket": 0, "player_dismissed": None, "dismissal_kind": None, "fielder": None, "is_super_over": False},
+                {"match_id": 104, "inning": 1, "batting_team": "Delhi Capitals", "bowling_team": "Sunrisers Hyderabad", "over": 0, "ball": 2, "batter": "J Fraser-McGurk", "bowler": "B Kumar", "non_striker": "DA Warner", "batsman_runs": 6, "extra_runs": 1, "total_runs": 7, "wide_runs": 0, "noball_runs": 1, "bye_runs": 0, "legbye_runs": 0, "penalty_runs": 0, "extras_type": "noballs", "is_wicket": 0, "player_dismissed": None, "dismissal_kind": None, "fielder": None, "is_super_over": False},
+            ]
+        ),
+        matches,
+    )
+    bat = summarize_batting(compute_batting_innings(deliveries), ['player_name'])
+    bowl = summarize_bowling(compute_bowling_innings(deliveries), ['player_name'])
+    assert int(bat.iloc[0]["balls_faced"]) == 1
+    assert int(bowl.iloc[0]["legal_balls"]) == 0
+    assert int(bowl.iloc[0]["bowling_runs_conceded"]) == 8
