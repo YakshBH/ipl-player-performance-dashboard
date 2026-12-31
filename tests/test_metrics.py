@@ -49,3 +49,10 @@ def test_format_overs_cricket_notation():
     assert format_overs(0) == "0.0"
     assert format_overs(20) == "3.2"
     assert format_overs(4037) == "672.5"
+
+from src.metrics import compute_dot_ball_percentage
+
+
+def test_dot_ball_percentage():
+    assert compute_dot_ball_percentage(12, 24) == 50.0
+    assert compute_dot_ball_percentage(0, 0) is None
