@@ -33,3 +33,12 @@
 | `venue` / `city` | str | Stadium and host city |
 | `team1` / `team2` | str | Normalized participating franchises |
 | `winner` / `player_of_match` | str | Match winner and award recipient |
+
+## 5. `fact_batting_career.csv` (739 rows)
+| Column | Type | Description |
+|---|---|---|
+| `player_id` / `player_name` | int / str | Player keys |
+| `batting_innings` / `not_outs` / `dismissals` | int | Career batting appearance & dismissal counts |
+| `runs` / `balls_faced` / `highest_score` | int | Core batting volume metrics |
+| `batting_average` / `strike_rate` / `boundary_pct` | float | Safe-divided KPI ratios (`NULL` when undefined) |
+| `runs_rank` / `runs_dense_rank` | int | Tied-rank aware career run rankings |
