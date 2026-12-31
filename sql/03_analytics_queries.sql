@@ -134,3 +134,12 @@ SELECT team, COUNT(DISTINCT match_id) AS matches_played,
 FROM fact_player_match_stats
 GROUP BY team
 ORDER BY total_runs DESC;
+
+-- 11. Top Scoring Venues by Total Runs Across All Matches
+SELECT m.venue, COUNT(DISTINCT m.match_id) AS total_matches,
+       SUM(pm.runs) AS total_batter_runs, SUM(pm.sixes) AS total_sixes
+FROM dim_match m
+JOIN fact_player_match_stats pm ON m.match_id = pm.match_id
+GROUP BY m.venue
+ORDER BY total_matches DESC
+FETCH FIRST 15 ROWS ONLY;
