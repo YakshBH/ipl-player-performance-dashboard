@@ -85,3 +85,10 @@ SELECT m.venue, m.city,
 FROM dim_match m
 JOIN fact_player_match_stats pm ON m.match_id = pm.match_id
 GROUP BY m.venue, m.city;
+
+CREATE OR REPLACE VIEW vw_player_comparison_season AS
+SELECT p.player_id, p.player_name, p.full_name, p.primary_role,
+       s.season_year, s.team_name, s.runs, s.batting_average, s.strike_rate,
+       s.wickets, s.economy_rate, s.season_runs_rank, s.season_wickets_rank
+FROM fact_player_season_stats s
+JOIN dim_player p ON s.player_id = p.player_id;
