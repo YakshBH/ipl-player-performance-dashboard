@@ -42,3 +42,12 @@
 | `runs` / `balls_faced` / `highest_score` | int | Core batting volume metrics |
 | `batting_average` / `strike_rate` / `boundary_pct` | float | Safe-divided KPI ratios (`NULL` when undefined) |
 | `runs_rank` / `runs_dense_rank` | int | Tied-rank aware career run rankings |
+
+## 6. `fact_bowling_career.csv` (577 rows)
+| Column | Type | Description |
+|---|---|---|
+| `player_id` / `player_name` | int / str | Player keys |
+| `legal_balls` / `overs` / `bowling_runs_conceded` | int / str | Workload and runs conceded (excluding byes/legbyes) |
+| `wickets` / `dot_balls` / `best_bowling_figures` | int / str | Wicket-taking and dot-ball stats |
+| `bowling_average` / `economy_rate` / `bowling_strike_rate` | float | Safe-divided bowling ratios |
+| `wickets_rank` / `wickets_dense_rank` | int | Tied-rank aware wicket rankings |
