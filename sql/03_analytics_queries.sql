@@ -106,3 +106,10 @@ SELECT
 FROM fact_batting_career
 WHERE dismissals = 0 OR balls_faced = 0
 ORDER BY runs DESC;
+
+-- 7. Top 10 All-Time Six Hitters
+SELECT player_name, batting_innings, runs, sixes, fours, boundary_pct,
+       RANK() OVER (ORDER BY sixes DESC) AS sixes_rank
+FROM fact_batting_career
+ORDER BY sixes DESC
+FETCH FIRST 10 ROWS ONLY;
