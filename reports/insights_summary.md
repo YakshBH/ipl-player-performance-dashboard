@@ -19,3 +19,6 @@
 5. **All-Rounder Value & Boundary Dominance**:
    - **Sunil Narine** combines **207 wickets** at the lowest economy rate (`6.79`) among 200+ wicket bowlers with explosive batting.
    - **Chris Gayle** leads high-volume batters in boundary dependency (`75.77%` of his `4,965` runs came via `405` fours and `357` sixes).
+
+6. **Long-Term Franchise Stability**:
+   - Normalizing renamed franchises (`Royal Challengers Bangalore` -> `Royal Challengers Bengaluru`, `Delhi Daredevils` -> `Delhi Capitals`, `Kings XI Punjab` -> `Punjab Kings`) prevents artificial splits in 19-season trend visuals.
