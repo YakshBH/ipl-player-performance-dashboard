@@ -22,3 +22,11 @@ from src.constants import NON_BOWLER_DISMISSALS
 def test_non_bowler_dismissals_excludes_run_out_and_retired_hurt():
     assert "run out" in NON_BOWLER_DISMISSALS
     assert "retired hurt" in NON_BOWLER_DISMISSALS
+
+from src.constants import OFFICIAL_FIVE_PLAYERS
+
+
+def test_official_five_players_reference_complete():
+    assert len(OFFICIAL_FIVE_PLAYERS) == 5
+    names = {p["player_name"] for p in OFFICIAL_FIVE_PLAYERS}
+    assert names == {"V Kohli", "RG Sharma", "MS Dhoni", "YS Chahal", "JJ Bumrah"}
