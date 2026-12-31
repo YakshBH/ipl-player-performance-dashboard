@@ -152,3 +152,14 @@ CALCULATE(
 ## Step 5: Save & Verify
 1. Filter Page 1 to each of the 5 benchmark players (`V Kohli`, `RG Sharma`, `MS Dhoni`, `YS Chahal`, `JJ Bumrah`) and verify the KPI cards match `reports/five_player_verification.csv`.
 2. Save as `powerbi/IPL_Player_Performance_Dashboard.pbix`.
+
+## Additional DAX Measures (Boundaries & Ranking)
+```dax
+Boundary Runs = ([Total Fours] * 4) + ([Total Sixes] * 6)
+
+Boundary Pct = DIVIDE([Boundary Runs] * 100, [Total Runs], BLANK())
+
+Player Runs Rank = RANKX(ALL(dim_player[player_name]), [Total Runs], , DESC, Dense)
+
+Player Wickets Rank = RANKX(ALL(dim_player[player_name]), [Total Wickets], , DESC, Dense)
+```
