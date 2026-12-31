@@ -415,6 +415,16 @@ def main() -> None:
         fig_ptrend.update_traces(textposition="top center")
         st.plotly_chart(fig_ptrend, use_container_width=True)
 
+        with st.expander("Top Venues by Matches & Runs"):
+            m_join = data["player_match"].merge(data["dim_match"][["match_id", "venue", "city"]], on="match_id", how="left")
+            venue_tbl = (
+                m_join.groupby(["venue", "city"], as_index=False)
+                .agg(matches=("match_id", "nunique"), total_runs=("runs", "sum"), total_sixes=("sixes", "sum"))
+                .sort_values("matches", ascending=False)
+                .head(15)
+            )
+            st.dataframe(venue_tbl, use_container_width=True, hide_index=True)
+
     # ------------------------------------------------------------------
     # PAGE 3: Head-to-Head Comparison
     # ------------------------------------------------------------------
