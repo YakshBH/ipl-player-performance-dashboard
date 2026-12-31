@@ -13,3 +13,8 @@ def validate_non_negative_metrics(fact_batting: pd.DataFrame, fact_bowling: pd.D
     bat_ok = bool((fact_batting[["runs", "balls_faced", "innings" if "innings" in fact_batting else "batting_innings"]] >= 0).all().all())
     bowl_ok = bool((fact_bowling[["wickets", "legal_balls", "bowling_runs_conceded"]] >= 0).all().all())
     return bat_ok and bowl_ok
+
+def validate_season_range(dim_season: pd.DataFrame, min_year: int = 2008, max_year: int = 2026) -> bool:
+    """Verify season_year values lie within expected IPL history."""
+    years = dim_season["season_year"]
+    return bool((years >= min_year).all() and (years <= max_year).all())
