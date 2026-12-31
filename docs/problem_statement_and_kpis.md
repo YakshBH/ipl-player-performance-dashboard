@@ -24,3 +24,8 @@ Franchise analysts, coaches, and cricket fans need a single interactive analytic
 | **Economy Rate** | `(Runs Conceded * 6) / Legal Balls` | Excludes byes, legbyes & penalty runs; returns `NULL` if `Legal Balls = 0` |
 | **Bowling Average** | `Runs Conceded / Wickets` | Returns `NULL` if `Wickets = 0` |
 | **Bowling Strike Rate** | `Legal Balls / Wickets` | Returns `NULL` if `Wickets = 0` |
+
+## Scope & Modeling Assumptions
+- Covers IPL seasons **2008 through 2026** (`1,243` matches, `295,557` regular-innings balls).
+- **Super Over deliveries (`175` rows)** are excluded from career and season batting/bowling averages per official IPL statistics conventions.
+- Historical franchise renames (e.g., *Delhi Daredevils* -> *Delhi Capitals*, *Kings XI Punjab* -> *Punjab Kings*, *Royal Challengers Bangalore* -> *Royal Challengers Bengaluru*) are normalized for longitudinal team comparisons.
