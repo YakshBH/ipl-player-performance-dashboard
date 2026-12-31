@@ -57,3 +57,11 @@
 
 ## 8. `fact_player_match_stats.csv` (26,719 rows)
 - Grain: one row per `(match_id, player_id)` storing additive match-level batting & bowling counters for DAX/Streamlit dynamic slicing.
+
+## 9. `dim_venue.csv`
+| Column | Type | Description |
+|---|---|---|
+| `venue_id` | int | Surrogate venue key |
+| `venue` | str | Stadium name |
+| `city` | str | Host city |
+| `matches_hosted` | int | Total IPL matches hosted at this venue |
