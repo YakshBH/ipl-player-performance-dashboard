@@ -493,6 +493,17 @@ def main() -> None:
         )
         st.plotly_chart(fig_w_h2h, use_container_width=True)
 
+        boundary_comp = pd.DataFrame(
+            [
+                {"Player": player_a, "Boundary": "Fours (4s)", "Count": stats_a["Fours"]},
+                {"Player": player_a, "Boundary": "Sixes (6s)", "Count": stats_a["Sixes"]},
+                {"Player": player_b, "Boundary": "Fours (4s)", "Count": stats_b["Fours"]},
+                {"Player": player_b, "Boundary": "Sixes (6s)", "Count": stats_b["Sixes"]},
+            ]
+        )
+        fig_bnd = px.bar(boundary_comp, x="Boundary", y="Count", color="Player", barmode="group", title="Career Fours & Sixes Comparison")
+        st.plotly_chart(fig_bnd, use_container_width=True)
+
     # ------------------------------------------------------------------
     # PAGE 4: Data Quality & 5-Player Verification
     # ------------------------------------------------------------------
