@@ -31,3 +31,9 @@ def validate_overs_notation(fact_bowling: pd.DataFrame) -> bool:
         if int(whole) * 6 + int(rem) != int(balls):
             return False
     return True
+
+def validate_rank_ordering(fact_batting: pd.DataFrame, fact_bowling: pd.DataFrame) -> bool:
+    """Verify DENSE_RANK never exceeds standard RANK when ties exist."""
+    bat_ok = bool((fact_batting["runs_dense_rank"] <= fact_batting["runs_rank"]).all())
+    bowl_ok = bool((fact_bowling["wickets_dense_rank"] <= fact_bowling["wickets_rank"]).all())
+    return bat_ok and bowl_ok
