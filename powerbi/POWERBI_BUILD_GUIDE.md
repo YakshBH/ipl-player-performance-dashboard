@@ -163,3 +163,7 @@ Player Runs Rank = RANKX(ALL(dim_player[player_name]), [Total Runs], , DESC, Den
 
 Player Wickets Rank = RANKX(ALL(dim_player[player_name]), [Total Wickets], , DESC, Dense)
 ```
+
+## Conditional Formatting Tips
+- Highlight **Strike Rate** >= `140` in green and `< 115` in amber inside the Batting Leaderboard table.
+- Highlight **Economy Rate** <= `7.50` in green and `>= 9.50` in red inside the Bowling Leaderboard table.
