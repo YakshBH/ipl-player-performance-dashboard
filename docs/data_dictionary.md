@@ -51,3 +51,6 @@
 | `wickets` / `dot_balls` / `best_bowling_figures` | int / str | Wicket-taking and dot-ball stats |
 | `bowling_average` / `economy_rate` / `bowling_strike_rate` | float | Safe-divided bowling ratios |
 | `wickets_rank` / `wickets_dense_rank` | int | Tied-rank aware wicket rankings |
+
+## 7. `fact_player_season_stats.csv` (3,340 rows)
+- Grain: one row per `(season_year, player_id)` combining batting stats, bowling stats, primary team (`team_name`, `team_id`), and `season_runs_rank` / `season_wickets_rank`.
