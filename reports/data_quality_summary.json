@@ -1,0 +1,24 @@
+{
+  "pipeline_counts": {
+    "matches": 1243,
+    "deliveries_regular_innings": 295557,
+    "players": 806,
+    "seasons": 19,
+    "player_season_rows": 3340,
+    "player_match_rows": 26719,
+    "verification_passes": 5
+  },
+  "validations": {
+    "unique_matches": true,
+    "non_negative_metrics": true,
+    "season_range": true,
+    "not_out_consistency": true,
+    "overs_notation": true,
+    "rank_ordering": true
+  },
+  "edge_cases": {
+    "not_out_only_batters": 53,
+    "zero_balls_faced_batters": 1,
+    "zero_wicket_bowlers": 86
+  }
+}
