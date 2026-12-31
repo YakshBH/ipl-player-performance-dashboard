@@ -154,6 +154,10 @@ def render_player_card(player_name: str, data: dict[str, pd.DataFrame], bat_df: 
         fifties = int(b_row['fifties'].iloc[0]) if not b_row.empty else 0
         hundreds = int(b_row['hundreds'].iloc[0]) if not b_row.empty else 0
         st.caption(f"Milestones: **{hundreds}** 100s • **{fifties}** 50s • **{fours:,}** 4s • **{sixes:,}** 6s")
+        if not w_row.empty:
+            b_sr = w_row['bowling_strike_rate'].iloc[0]
+            overs_val = w_row['overs'].iloc[0] if 'overs' in w_row.columns else '0.0'
+            st.caption(f"Bowling Summary: **{overs_val}** overs • Bowling SR **{fmt_metric(b_sr, 2)}**")
 
 
 def main() -> None:
