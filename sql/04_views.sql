@@ -65,3 +65,13 @@ SELECT
     s.season_wickets_dense_rank
 FROM fact_player_season_stats s
 WHERE s.wickets > 0;
+
+CREATE OR REPLACE VIEW vw_team_season_summary AS
+SELECT season_year, team AS team_name,
+       COUNT(DISTINCT match_id) AS matches,
+       SUM(runs) AS total_runs,
+       SUM(fours) AS total_fours,
+       SUM(sixes) AS total_sixes,
+       SUM(wickets) AS total_wickets
+FROM fact_player_match_stats
+GROUP BY season_year, team;
