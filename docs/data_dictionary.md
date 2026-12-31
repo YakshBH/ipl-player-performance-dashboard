@@ -15,3 +15,11 @@
 | `season_id` | int | Surrogate season key |
 | `season_year` | int | Calendar IPL year (`2008`–`2026`) |
 | `season_label` | str | Official season label (e.g., `2007/08`, `2020/21`) |
+
+## 3. `dim_team.csv` (15 rows)
+| Column | Type | Description |
+|---|---|---|
+| `team_id` | int | Surrogate team key |
+| `team_name` | str | Normalized IPL franchise name |
+| `short_code` | str | 2-4 letter franchise abbreviation |
+| `is_active` | bool | Whether franchise is active in IPL 2026 |
