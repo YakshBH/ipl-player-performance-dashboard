@@ -17,3 +17,10 @@ from src.validators import validate_not_out_consistency
 def test_not_out_consistency_on_career_batting():
     bat = pd.read_csv(POWERBI_DIR / "fact_batting_career.csv")
     assert validate_not_out_consistency(bat)
+
+from src.validators import validate_overs_notation
+
+
+def test_overs_notation_on_career_bowling():
+    bowl = pd.read_csv(POWERBI_DIR / "fact_bowling_career.csv")
+    assert validate_overs_notation(bowl)
