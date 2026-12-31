@@ -34,3 +34,8 @@ def test_sql_top_batters_and_bowlers_return_top_10():
     res = run_sql_checks()
     assert len(res["top_batters"]) == 10
     assert len(res["top_bowlers"]) == 10
+
+def test_sql_nullif_prevents_economy_error_for_ms_dhoni():
+    res = run_sql_checks()
+    fp = res["five_players"].set_index("player_name")
+    assert fp.loc["MS Dhoni", "economy_rate"] is None or str(fp.loc["MS Dhoni", "economy_rate"]) == "nan"
