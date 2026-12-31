@@ -29,3 +29,9 @@ Franchise analysts, coaches, and cricket fans need a single interactive analytic
 - Covers IPL seasons **2008 through 2026** (`1,243` matches, `295,557` regular-innings balls).
 - **Super Over deliveries (`175` rows)** are excluded from career and season batting/bowling averages per official IPL statistics conventions.
 - Historical franchise renames (e.g., *Delhi Daredevils* -> *Delhi Capitals*, *Kings XI Punjab* -> *Punjab Kings*, *Royal Challengers Bangalore* -> *Royal Challengers Bengaluru*) are normalized for longitudinal team comparisons.
+
+## Acceptance Criteria Checklist
+- [x] Runs, batting average, and strike rate verified for 5 sample players
+- [x] Top performers by season (Orange & Purple Cap views)
+- [x] Interactive player comparison page (Player A vs Player B)
+- [x] Edge cases handled cleanly: not-out innings, rank ties, zero/missing balls
