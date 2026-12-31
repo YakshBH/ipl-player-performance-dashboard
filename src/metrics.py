@@ -41,3 +41,7 @@ def format_overs(legal_balls: int) -> str:
     """Convert legal ball count into standard cricket overs notation (e.g., 20 -> '3.2')."""
     balls = int(legal_balls)
     return f"{balls // 6}.{balls % 6}"
+
+def compute_dot_ball_percentage(dot_balls: int | float, legal_balls: int | float) -> float | None:
+    """Return percentage of legal deliveries that were dot balls."""
+    return safe_divide(dot_balls, legal_balls, scale=100.0, decimals=2)
