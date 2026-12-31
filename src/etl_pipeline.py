@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import BASE_DIR, POWERBI_DIR, RAW_DIR, REPORTS_DIR
+from src.exporter import build_dim_venue
 
 from src.constants import (
     NON_BOWLER_DISMISSALS,
@@ -478,6 +479,8 @@ def run_pipeline(raw_dir: Path = RAW_DIR, powerbi_dir: Path = POWERBI_DIR, repor
     dim_season.to_csv(powerbi_dir / "dim_season.csv", index=False)
     dim_team.to_csv(powerbi_dir / "dim_team.csv", index=False)
     dim_match.to_csv(powerbi_dir / "dim_match.csv", index=False)
+    dim_venue = build_dim_venue(dim_match)
+    dim_venue.to_csv(powerbi_dir / "dim_venue.csv", index=False)
     bat_career.to_csv(powerbi_dir / "fact_batting_career.csv", index=False)
     bowl_career.to_csv(powerbi_dir / "fact_bowling_career.csv", index=False)
     player_season.to_csv(powerbi_dir / "fact_player_season_stats.csv", index=False)
