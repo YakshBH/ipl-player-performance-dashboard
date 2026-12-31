@@ -166,3 +166,10 @@ WHERE player_of_match IS NOT NULL
 GROUP BY player_of_match
 ORDER BY awards DESC
 FETCH FIRST 15 ROWS ONLY;
+
+-- 15. Season-over-Season Boundary Growth (Total Fours & Sixes)
+SELECT season_year, SUM(fours) AS total_fours, SUM(sixes) AS total_sixes,
+       SUM(runs) AS total_runs
+FROM fact_player_season_stats
+GROUP BY season_year
+ORDER BY season_year ASC;
