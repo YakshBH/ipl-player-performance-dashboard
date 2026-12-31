@@ -167,3 +167,8 @@ Player Wickets Rank = RANKX(ALL(dim_player[player_name]), [Total Wickets], , DES
 ## Conditional Formatting Tips
 - Highlight **Strike Rate** >= `140` in green and `< 115` in amber inside the Batting Leaderboard table.
 - Highlight **Economy Rate** <= `7.50` in green and `>= 9.50` in red inside the Bowling Leaderboard table.
+
+## Custom Tooltip Page Setup
+1. Create a hidden page sized **Tooltip** (`320 x 240 px`) with **Allow use as tooltip** turned ON.
+2. Add `Total Runs`, `Batting Average`, `Batting Strike Rate`, `Total Wickets`, and `Economy Rate` cards.
+3. Hovering any bar on Page 1 or Page 2 immediately shows the player's complete batting + bowling summary.
