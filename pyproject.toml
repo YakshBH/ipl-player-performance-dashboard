@@ -1,0 +1,10 @@
+[project]
+name = "ipl-player-performance-dashboard"
+version = "1.0.0"
+description = "IPL Player Performance Dashboard (2008-2026) - Python, Oracle SQL, and Streamlit"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
