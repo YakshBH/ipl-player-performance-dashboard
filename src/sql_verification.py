@@ -12,8 +12,7 @@ from pathlib import Path
 import sqlite3
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-POWERBI_DIR = BASE_DIR / "data" / "powerbi"
+from src.config import POWERBI_DIR
 
 
 def load_star_schema_to_sqlite(powerbi_dir: Path = POWERBI_DIR) -> sqlite3.Connection:
