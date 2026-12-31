@@ -149,6 +149,11 @@ def render_player_card(player_name: str, data: dict[str, pd.DataFrame], bat_df: 
         c4.metric("Highest Score", fmt_metric(hs, 0))
         c5.metric("Wickets", fmt_metric(wkts, 0))
         c6.metric("Economy Rate", fmt_metric(econ, 2))
+        fours = int(b_row['fours'].iloc[0]) if not b_row.empty else 0
+        sixes = int(b_row['sixes'].iloc[0]) if not b_row.empty else 0
+        fifties = int(b_row['fifties'].iloc[0]) if not b_row.empty else 0
+        hundreds = int(b_row['hundreds'].iloc[0]) if not b_row.empty else 0
+        st.caption(f"Milestones: **{hundreds}** 100s • **{fifties}** 50s • **{fours:,}** 4s • **{sixes:,}** 6s")
 
 
 def main() -> None:
