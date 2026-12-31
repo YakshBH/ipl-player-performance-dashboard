@@ -62,3 +62,10 @@ IPL-Simple-Project-21/
 | Relational Warehouse & SQL | Oracle SQL (DDL, Views, Window Functions), SQLite verification |
 | Interactive Visualization | Streamlit, Plotly, Matplotlib |
 | Quality Assurance | pytest, automated 5-player benchmark reconciliation |
+
+## Key Test Cases Covered
+| Case | Handling |
+|---|---|
+| Not-out innings | `batting_average = runs / dismissals`; `NULL` when `dismissals = 0` |
+| Ties in rank | Both `RANK()` (`min`) and `DENSE_RANK()` (`dense`) computed |
+| Missing / zero balls | `safe_divide()` and SQL `NULLIF(..., 0)` avoid divide-by-zero |
