@@ -462,6 +462,18 @@ def main() -> None:
             )
             st.plotly_chart(fig_ven, use_container_width=True)
 
+        with st.expander("Toss Decision & Match Award Highlights"):
+            dm = data["dim_match"]
+            toss_df = dm["toss_decision"].value_counts().reset_index()
+            toss_df.columns = ["toss_decision", "matches"]
+            pom_df = dm["player_of_match"].value_counts().head(10).reset_index()
+            pom_df.columns = ["player_name", "awards"]
+            tc1, tc2 = st.columns(2)
+            with tc1:
+                st.plotly_chart(px.pie(toss_df, names="toss_decision", values="matches", title="Toss Decision Split"), use_container_width=True)
+            with tc2:
+                st.plotly_chart(px.bar(pom_df.sort_values("awards", ascending=True), x="awards", y="player_name", orientation="h", title="Top 10 Player of the Match Winners"), use_container_width=True)
+
     # ------------------------------------------------------------------
     # PAGE 3: Head-to-Head Comparison
     # ------------------------------------------------------------------
