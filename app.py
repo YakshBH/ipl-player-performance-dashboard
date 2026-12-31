@@ -452,6 +452,15 @@ def main() -> None:
                 .head(15)
             )
             st.dataframe(venue_tbl, use_container_width=True, hide_index=True)
+            fig_ven = px.bar(
+                venue_tbl.head(10).sort_values("total_runs", ascending=True),
+                x="total_runs",
+                y="venue",
+                orientation="h",
+                color="total_sixes",
+                title="Top 10 IPL Venues by Total Runs",
+            )
+            st.plotly_chart(fig_ven, use_container_width=True)
 
     # ------------------------------------------------------------------
     # PAGE 3: Head-to-Head Comparison
