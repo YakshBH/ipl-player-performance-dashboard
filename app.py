@@ -529,6 +529,12 @@ def main() -> None:
         with col_tbl:
             st.subheader("Career Metrics Comparison")
             st.dataframe(comp_df, use_container_width=True, hide_index=True)
+            st.download_button(
+                "Download Comparison CSV",
+                data=comp_df.to_csv(index=False),
+                file_name=f"{player_a}_vs_{player_b}_comparison.csv",
+                mime="text/csv",
+            )
 
         with col_plot:
             st.subheader("Season-by-Season Runs Comparison")
