@@ -113,3 +113,10 @@ SELECT player_name, batting_innings, runs, sixes, fours, boundary_pct,
 FROM fact_batting_career
 ORDER BY sixes DESC
 FETCH FIRST 10 ROWS ONLY;
+
+-- 8. Highest Boundary Percentage (Minimum 1,000 Career Runs)
+SELECT player_name, runs, boundary_runs, boundary_pct, strike_rate
+FROM fact_batting_career
+WHERE runs >= 1000
+ORDER BY boundary_pct DESC
+FETCH FIRST 10 ROWS ONLY;
