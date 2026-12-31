@@ -28,3 +28,7 @@ def compute_boundary_percentage(fours: int, sixes: int, total_runs: int) -> floa
 def compute_economy_rate(runs_conceded: int | float, legal_balls: int | float) -> float | None:
     """Return bowling economy rate ((runs_conceded * 6) / legal_balls)."""
     return safe_divide(runs_conceded, legal_balls, scale=6.0, decimals=2)
+
+def compute_bowling_average(runs_conceded: int | float, wickets: int | float) -> float | None:
+    """Return bowling average (runs_conceded / wickets), or None when wickets is zero."""
+    return safe_divide(runs_conceded, wickets, scale=1.0, decimals=2)
